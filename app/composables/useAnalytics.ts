@@ -287,8 +287,9 @@ function formSubmit(opts: {
  * Meta's Lead tag fires on this and on `form_submit` with `form_name:
  * proefles`, so the campaigns optimising for Lead learn from everybody who
  * reached for the phone, not only the few who filled in the short form. None
- * of the three is frequent enough on its own to steer delivery. The real
- * conversion stays apart, as CompleteRegistration on `aanmelding_voltooid`.
+ * of the three is frequent enough on its own to steer delivery. A Contact tag
+ * fires on it too. The real conversion stays apart, as CompleteRegistration on
+ * `form_submit` with `form_name: aanmelden`.
  *
  * Before this, the container caught WhatsApp clicks with a link-click trigger
  * of its own, which saw no campaign, no position and no `event_id`, and
@@ -487,9 +488,10 @@ export function useAnalytics() {
       capture('aanmelding_voltooid', props)
 
       /*
-        The same event, under the same name, for the Meta and Google Ads tags
-        in Tag Manager. Fired here and not from the thank-you page, so an ad
-        platform counts a submission rather than a URL: a reload of
+        The same event, under the same name, in Tag Manager. No container tag
+        uses it today — CompleteRegistration and the Ads conversion fire on the
+        `form_submit` below, which carries `event_id` and `user_data`. Fired
+        here and not from the thank-you page, so a reload of
         `/aanmelden/bedankt/`, or a visit to it from history, is a pageview
         and never a second lead.
       */

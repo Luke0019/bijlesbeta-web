@@ -3,8 +3,9 @@ import { openingsactieUtrecht as page } from '~/data/openingsactie-utrecht'
 import { contact, cookieConsent, tagline } from '~/data/site'
 
 /**
- * The opening campaign for Utrecht ("Openingsactie Utrecht"), from the Claude Design handoff
- * `Actie Utrecht.dc.html`.
+ * The Utrecht campaign page, from the Claude Design handoff `Actie Utrecht.dc.html`.
+ * The opening offer it was built for has ended; the page now offers the
+ * gratis proefles and nothing else, like `/actie-groningen`.
  *
  * A landing page for ad traffic, so it runs on the `bare` layout and brings
  * its own chrome: a header with the logo and one CTA, and a footer with the
@@ -64,10 +65,6 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <div>
-    <p class="bg-brand-500 px-[clamp(16px,4vw,40px)] py-2.5 text-center font-display text-sm leading-5 font-bold text-ink-900">
-      {{ page.banner }}
-    </p>
-
     <!-- The hero runs on a photograph with an ink wash that is heaviest under
          the copy, and carries the page's own header inside it. -->
     <section ref="hero" class="relative isolate overflow-hidden bg-ink-900 pb-[clamp(48px,7vw,88px)]">
@@ -98,9 +95,6 @@ onBeforeUnmount(() => observer?.disconnect())
             >
           </NuxtLink>
           <div class="flex items-center gap-3">
-            <span class="hidden font-display text-[13px] font-bold whitespace-nowrap text-ink-900 sm:inline">
-              {{ page.headerSpots }}
-            </span>
             <a
               href="#proefles"
               class="inline-block rounded-btn bg-brand-500 px-3 py-2.5 font-display text-[12px] leading-[11px] font-bold whitespace-nowrap text-ink-900 transition duration-300 hover:bg-ink-900 hover:text-white md:px-5 md:py-4 md:text-[15px]"
@@ -122,10 +116,6 @@ onBeforeUnmount(() => observer?.disconnect())
         >
           <div class="max-w-[640px] min-w-0">
             <RatingLine tone="inverse" class="mb-[18px]" />
-
-            <span class="mb-[18px] inline-block rounded-btn bg-brand-500 px-2.5 py-[5px] font-display text-[13px] font-bold text-ink-900">
-              {{ page.hero.badge }}
-            </span>
 
             <h1
               class="mb-[18px] max-w-[18ch] text-[clamp(30px,4.2vw,36px)] leading-[1.12] tracking-[-0.025em] text-pretty text-white"
@@ -155,14 +145,7 @@ onBeforeUnmount(() => observer?.disconnect())
           <div class="hidden w-full max-w-[470px] min-w-0 justify-self-end rounded-card bg-brand-500 p-[clamp(20px,2.4vw,30px)] md:col-start-2 md:block">
             <p class="mb-1.5 text-[15px] font-semibold text-on-brand">{{ page.heroForm.kicker }}</p>
             <h2 class="mb-2.5 text-[clamp(21px,2.2vw,27px)] tracking-[-0.025em]">{{ page.heroForm.title }}</h2>
-            <p class="mb-3 text-sm leading-relaxed text-on-brand-muted">{{ page.heroForm.body }}</p>
-            <p class="mb-[18px] flex items-center gap-2 text-sm font-bold text-ink-900">
-              <span class="relative flex h-2.5 w-2.5 flex-none" aria-hidden="true">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75 motion-safe:animate-ping" />
-                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-500" />
-              </span>
-              <span>{{ page.heroForm.spots.before }}<span class="text-danger tabular-nums">{{ page.heroForm.spots.count }}</span>{{ page.heroForm.spots.after }}</span>
-            </p>
+            <p class="mb-[18px] text-sm leading-relaxed text-on-brand-muted">{{ page.heroForm.body }}</p>
 
             <!-- Mounted three times on this page (one per breakpoint here,
                  plus the closing block), so it names itself in the office mail. -->
@@ -183,14 +166,7 @@ onBeforeUnmount(() => observer?.disconnect())
       <div class="mx-auto w-full max-w-[470px] rounded-card bg-brand-500 p-[clamp(20px,2.4vw,30px)]">
         <p class="mb-1.5 text-[15px] font-semibold text-on-brand">{{ page.heroForm.kicker }}</p>
         <h2 class="mb-2.5 text-[clamp(21px,2.2vw,27px)] tracking-[-0.025em]">{{ page.heroForm.title }}</h2>
-        <p class="mb-3 text-sm leading-relaxed text-on-brand-muted">{{ page.heroForm.body }}</p>
-            <p class="mb-[18px] flex items-center gap-2 text-sm font-bold text-ink-900">
-              <span class="relative flex h-2.5 w-2.5 flex-none" aria-hidden="true">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75 motion-safe:animate-ping" />
-                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-500" />
-              </span>
-              <span>{{ page.heroForm.spots.before }}<span class="text-danger tabular-nums">{{ page.heroForm.spots.count }}</span>{{ page.heroForm.spots.after }}</span>
-            </p>
+        <p class="mb-[18px] text-sm leading-relaxed text-on-brand-muted">{{ page.heroForm.body }}</p>
 
         <LeadForm
           :source="`${route.path} (onder hero, mobiel)`"

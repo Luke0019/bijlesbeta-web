@@ -1,5 +1,5 @@
 import { actieGroningen } from './actie-groningen'
-import { pricingPlans, stats, type Review } from './site'
+import { stats, type Review } from './site'
 
 const ladder = actieGroningen.priceLadder
 
@@ -13,38 +13,25 @@ const pupilCount = stats.find((s) => s.label === 'Leerlingen geholpen')?.value
  *
  * A stripped-down page meant for ad traffic: no navigation in the header or
  * the footer, every CTA scrolling to the proefles block at the bottom.
+ *
+ * The openingsactie — the first week free with every package, for the first
+ * few pupils, until 31 October 2026 — has ended and its copy is gone from this
+ * page and from `/actie-utrecht`, as the herfstactie went from
+ * `/actie-groningen`. Both pages now offer the gratis proefles and nothing else.
  */
-
-/** How many new pupils the offer is open to. Shown in four places. */
-export const spotsLeft = 2
-
-/**
- * The free week, in hours, per package: a quarter of the monthly minimum.
- * The benefit shown on each card is these hours at the package's own rate,
- * which is also what the FAQ promises to take off the first invoice.
- */
-const freeWeekHours: Record<string, number> = {
-  uitgebreid: 3,
-  standaard: 2,
-  basis: 1,
-}
 
 export const openingsactieUtrecht = {
-  seoTitle: 'Openingsactie Utrecht: gratis week bijles',
+  seoTitle: 'Bijles in Utrecht: claim je gratis proefles',
   seoDescription:
-    'Nieuw in Utrecht: plan een gratis proefles en krijg bij elk pakket de eerste week bijles gratis. Openingsactie voor de eerste nieuwe leerlingen, geldig t/m 31 oktober.',
+    'Bijles in wiskunde, natuurkunde en scheikunde in Utrecht, bij jou thuis door universitaire bèta-studenten. Plan vrijblijvend een gratis proefles.',
 
   /** The label on every CTA on the page, the form's own button included. */
   ctaLabel: 'Proefles claimen',
 
-  banner: 'Tijdelijke actie: eerste week bijles gratis · geldig t/m 31 oktober',
-  headerSpots: `Nog ${spotsLeft} plekken`,
-
   /** The bar pinned to the foot of a phone screen once the hero is gone. */
-  stickyBar: `Nog maar ${spotsLeft} plekken in Utrecht`,
+  stickyBar: 'Gratis proefles, 100% vrijblijvend',
 
   hero: {
-    badge: `In Utrecht hebben we nog ${spotsLeft} plekken`,
     /**
      * Split so the subjects can be set in amber; an ad's `?vak=` narrows them
      * to the one it was for. `/actie-utrecht` shows the same title.
@@ -61,7 +48,7 @@ export const openingsactieUtrecht = {
     body: 'Bijles op de middelbare school van docenten die de tijd nemen die er in de klas niet is. Zodat je kind niet alleen betere cijfers haalt, maar het ook écht snapt en er niet meer tegenop ziet.',
     promises: [
       'Gratis proefles, altijd 100% vrijblijvend',
-      'Eerste week bijles gratis bij elk pakket',
+      'Geen inschrijf- of servicekosten',
       'Bij jou thuis, door universitaire bèta-studenten',
     ],
   },
@@ -92,10 +79,7 @@ export const openingsactieUtrecht = {
   heroForm: {
     kicker: 'Gratis proefles in Utrecht?',
     title: 'Claim je gratis proefles.',
-    body: 'Plan vrijblijvend een gratis proefles in. Je maakt kennis met je docent en zit nergens aan vast. Kies je daarna een pakket, dan is de eerste week bijles gratis.',
-    /** Under the body, behind a pulsing dot. */
-    /** Split so the count can take its own colour, like a live counter. */
-    spots: { before: 'Nog ', count: spotsLeft, after: ' plekken beschikbaar in Utrecht' },
+    body: 'Plan vrijblijvend een gratis proefles in. Je maakt kennis met je docent en zit nergens aan vast.',
   },
 
   steps: {
@@ -105,7 +89,7 @@ export const openingsactieUtrecht = {
       {
         icon: '/img/stappen/stap-1-aanmelden.svg',
         title: 'Stap 1: Aanmelden',
-        body: 'Meld je aan via het formulier en claim een van de laatste plekken.',
+        body: 'Meld je aan via het formulier en claim je gratis proefles.',
       },
       {
         icon: '/img/stappen/stap-2-match.svg',
@@ -120,7 +104,7 @@ export const openingsactieUtrecht = {
       {
         icon: '/img/stappen/stap-4-bijles.svg',
         title: 'Stap 4: Bijles',
-        body: 'Kies je pakket en start met een gratis week. Stap voor stap grip op die lastige bètavakken.',
+        body: 'Kies je pakket en start met je bijlessen. Stap voor stap grip op die lastige bètavakken.',
       },
     ],
     link: 'Meld je hier aan',
@@ -133,38 +117,10 @@ export const openingsactieUtrecht = {
   },
 
   /**
-   * The price ladder `/actie-groningen` runs, worded for the opening offer.
-   * Everything but the offer's name is shared, so the two campaigns can't
-   * describe the same packages differently. The `pricing*` keys below are
-   * still read by `/actie-utrecht`, which keeps the old block.
+   * The price ladder `/actie-groningen` runs, shared outright so the two
+   * campaigns can't describe the same packages differently.
    */
-  priceLadder: {
-    ...ladder,
-    kicker: 'Tarieven · Openingsactie Utrecht',
-    body: {
-      long: ladder.body.long.replace('En nu met de herfstactie', 'En nu met de openingsactie'),
-      short: ladder.body.short.replace('Herfstactie:', 'Openingsactie:'),
-    },
-    offer: {
-      ...ladder.offer,
-      title: 'Openingsactie · {dagen}',
-      none: 'De openingsactie geldt alleen bij een pakket.',
-    },
-  },
-
-  pricingIntro: {
-    kicker: 'Tarieven en pakketten · Openingsactie Utrecht',
-    title: 'Eerlijk geprijsd, eerste week gratis',
-    body: 'Met pakketten stimuleren we consistente bijles waardoor jij het vak echt leert begrijpen. Kies nu een pakket en de eerste week bijles is gratis — zolang er plek is. Het uurtarief is afhankelijk van het gekozen pakket.',
-  },
-  pricingOffer: 'Openingsactie: eerste week gratis',
-  looseLessonBlurb:
-    'Flexibele bijles op maat, wanneer jij extra hulp nodig hebt. De gratis week geldt alleen bij een pakket.',
-  pricingAssurances: [
-    'Wis-, natuur- en scheikunde',
-    'Elke maand aanpasbaar of opzegbaar',
-    'Geen inschrijf- of bemiddelingskosten',
-  ],
+  priceLadder: ladder,
 
   reviewsTitle: 'Wat ouders over ons zeggen',
   /** This page's own reviews: parents only, in their own words. */
@@ -248,25 +204,20 @@ export const openingsactieUtrecht = {
     formTitle: 'Vul je gegevens in en claim je gratis proefles',
     kicker: 'Gratis proefles in Utrecht?',
     title: 'Claim je eerste gratis proefles.',
-    body: 'Zet de eerste stap in de investering voor jezelf, of je kind. De eerste proefles is altijd 100% gratis. Bij een pakket krijg je nu de eerste week bijles erbij.',
+    body: 'Zet de eerste stap in de investering voor jezelf, of je kind. De eerste proefles is altijd 100% gratis.',
     promises: [
       'Enthousiaste docenten',
       'Snel een proefles ingepland',
-      'Eerste week gratis bij een pakket',
+      'Geen inschrijf- of servicekosten',
     ],
   },
 
   faqs: [
     {
-      question: 'Hoe werkt de gratis week bijles precies?',
-      lead: 'Simpel.',
-      answer: `Plan je gratis proefles en kies daarna een pakket. Van je eerste maand vergoeden wij één week: bij Uitgebreid 3 uur, bij Standaard 2 uur en bij Basis 1 uur. Die week trekken we van je eerste factuur af. De openingsactie geldt voor de eerste ${spotsLeft} nieuwe leerlingen in Utrecht en omgeving, uiterlijk tot eind oktober.`,
-    },
-    {
       question: 'Moet ik meteen een pakket kiezen na de proefles?',
       lead: 'Nee.',
       answer:
-        'De proefles is 100% vrijblijvend. Wil je daarna doorgaan, dan kies je een pakket — zolang er nog plek is, krijg je de gratis week.',
+        'De proefles is 100% vrijblijvend. Wil je daarna doorgaan, dan kies je een pakket.',
     },
     {
       question: 'Hebben jullie op de korte termijn docenten beschikbaar in Utrecht?',
@@ -289,7 +240,3 @@ export const openingsactieUtrecht = {
   ],
 } as const
 
-/** What the free week is worth on each package, in euros. */
-export const freeWeekBenefit = Object.fromEntries(
-  pricingPlans.map((plan) => [plan.slug, (freeWeekHours[plan.slug] ?? 0) * plan.price]),
-) as Record<string, number>

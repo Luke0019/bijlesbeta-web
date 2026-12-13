@@ -16,15 +16,23 @@
  * after the container are defaults nothing reads.
  */
 export default defineNuxtPlugin(() => {
-  const { gtmId } = useRuntimeConfig().public
+  const { gtmId, siteUrl } = useRuntimeConfig().public
 
   if (!gtmId) return
+
+  const url = useRequestURL({ xForwardedHost: true })
+
+  // Only on the canonical host. The production deploy also answers on its
+  // Forge alias, `bijlesbeta.on-forge.com`, with the live container ID — and
+  // every visit there landed in the live Meta pixel, GA4 and Google Ads as if
+  // it were bijlesbeta.nl. The same rule `robots.txt` uses.
+  if (!isCanonicalHost(url.host, siteUrl)) return
 
   // Not on the logged-in pages: they show students' names and lessons, and
   // the container's tags have no business near either. A visitor who
   // navigates there from a marketing page keeps the container that page
   // already loaded; one who lands on `/mijn/` directly never gets it.
-  if (useRequestURL().pathname.startsWith('/mijn')) return
+  if (url.pathname.startsWith('/mijn')) return
 
   useHead({
     script: [

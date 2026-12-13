@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { actieEnd, actieUtrecht as page } from '~/data/actie-utrecht'
-import { freeWeekBenefit, openingsactieUtrecht } from '~/data/openingsactie-utrecht'
+import { actieUtrecht as page } from '~/data/actie-utrecht'
+import { openingsactieUtrecht } from '~/data/openingsactie-utrecht'
 import { contact, cookieConsent } from '~/data/site'
 
 /**
  * The compact Utrecht campaign page, from the Claude Design handoff
  * `Openingsactie Utrecht v3.dc.html` — one narrow column that goes straight
- * from the offer to the form, for ad traffic on a phone. The handoff's hero
- * video is deliberately left out.
+ * to the form, for ad traffic on a phone. The handoff's hero video is
+ * deliberately left out, and so — now the openingsactie has ended — are its
+ * countdown banner, places counter and free-week saving.
  *
  * The form is `LeadForm`, not the handoff's own: the design ends in a
  * "Gelukt!" message, but the proefles block hands the visitor to the wizard
  * rather than thanking them — see "The proefles block" in CLAUDE.md.
  *
- * Below the form it borrows the reviews, the packages, the stappenplan, the
- * FAQ and the phone sticky bar from `/openingsactie-utrecht/`, with that
+ * Below the form it borrows the stappenplan, the FAQ and the phone sticky
+ * bar from `/openingsactie-utrecht/`, with that
  * page's copy, so the two campaign pages can't drift apart on them. The
  * proefles card (`ActieClaimCard`) comes back once more before the FAQ.
  *
@@ -49,31 +50,7 @@ const showBar = computed(
 
 let observer: IntersectionObserver | undefined
 
-const formatPrice = (value: number) => `€${value}`
-
-/*
-  The countdown only runs in the browser. Rendered on the server it would be
-  stale by the time it hydrated, and the mismatch would replace it anyway, so
-  the banner shows the plain end date until the clock is mounted.
-*/
-const countdown = ref<string>()
-let timer: ReturnType<typeof setInterval> | undefined
-
-function tick() {
-  let diff = Math.max(0, new Date(actieEnd).getTime() - Date.now())
-  const d = Math.floor(diff / 864e5)
-  diff -= d * 864e5
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const h = Math.floor(diff / 36e5)
-  const m = Math.floor((diff % 36e5) / 6e4)
-  const s = Math.floor((diff % 6e4) / 1e3)
-  countdown.value = page.countdown(d, `${pad(h)}:${pad(m)}:${pad(s)}`)
-}
-
 onMounted(() => {
-  tick()
-  timer = setInterval(tick, 1000)
-
   const first = document.getElementById('proefles')
   const second = document.getElementById('proefles-onder')
   if (!first || !('IntersectionObserver' in window)) return
@@ -86,28 +63,17 @@ onMounted(() => {
   observer.observe(first)
   if (second) observer.observe(second)
 })
-onBeforeUnmount(() => {
-  clearInterval(timer)
-  observer?.disconnect()
-})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
   <div class="flex min-h-screen flex-col items-center bg-white">
-    <p class="w-full bg-brand-500 px-4 py-2.5 text-center font-display text-sm leading-5 font-bold text-pretty text-ink-900">
-      <template v-if="countdown">
-        {{ page.banner }} <span class="whitespace-nowrap tabular-nums">{{ countdown }}</span>
-      </template>
-      <template v-else>{{ page.bannerFallback }}</template>
-    </p>
-
     <div class="flex w-full max-w-[640px] flex-col items-center gap-5 px-5 pt-5">
       <header class="flex w-full items-center justify-between gap-3 rounded-block bg-white px-5 py-3.5 shadow-panel">
         <NuxtLink to="/" class="block" aria-label="Bijles Bèta — naar de homepage">
           <img src="/logo.svg" alt="Bijles Bèta" width="142" height="56" class="block h-8 w-auto">
         </NuxtLink>
         <div class="flex items-center gap-3">
-          <span class="font-display text-[13px] font-bold whitespace-nowrap text-ink-900">{{ page.headerSpots }}</span>
           <a
             href="#proefles"
             class="inline-block rounded-btn bg-brand-500 px-3 py-2.5 font-display text-[12px] leading-[11px] font-bold whitespace-nowrap text-ink-900 transition duration-300 hover:bg-ink-900 hover:text-white"
@@ -118,10 +84,6 @@ onBeforeUnmount(() => {
       </header>
 
       <RatingLine centered class="mt-10" />
-
-      <span class="inline-block rounded-btn bg-brand-500 px-2.5 py-[5px] font-display text-[13px] font-bold text-ink-900">
-        {{ page.badge }}
-      </span>
 
       <!-- Wider than the 640px column it sits in: at this size the title needs
          the room, and the flex parent centres the overflow. -->
@@ -153,8 +115,7 @@ onBeforeUnmount(() => {
           >
             <path d="M4 12l6 6L20 6" />
           </svg>
-          <span v-if="typeof item === 'string'">{{ item }}</span>
-          <span v-else>{{ item.before }}<span class="font-display font-bold text-mint">{{ item.amount }}</span>{{ item.after }}</span>
+          <span>{{ item }}</span>
         </li>
       </ul>
 
@@ -179,28 +140,10 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- The campaign's packages, as on `/openingsactie-utrecht/`. -->
+    <!-- The packages with the sitewide copy: the campaign's free week is over. -->
     <section class="w-full bg-white px-[clamp(16px,4vw,24px)] pb-[clamp(56px,7vw,90px)]">
       <div class="mx-auto max-w-[1400px]">
-        <PricingSection
-          :intro="openingsactieUtrecht.pricingIntro"
-          href="#proefles-onder"
-          :cta-label="page.ctaLabel"
-          :loose-blurb="openingsactieUtrecht.looseLessonBlurb"
-          :assurances="openingsactieUtrecht.pricingAssurances"
-        >
-          <template #extra="{ plan }">
-            <div class="mt-5 rounded-card bg-brand-500/15 px-4 py-3.5">
-              <p class="mb-1.5 font-display text-[13px] font-bold text-brand-700">{{ openingsactieUtrecht.pricingOffer }}</p>
-              <p class="flex flex-wrap items-baseline gap-2">
-                <span class="font-display text-[19px] leading-[28.5px] font-bold text-mint">
-                  {{ formatPrice(freeWeekBenefit[plan.slug] ?? 0) }}
-                </span>
-                <span class="text-[13px]">besparing</span>
-              </p>
-            </div>
-          </template>
-        </PricingSection>
+        <PricingSection href="#proefles-onder" :cta-label="page.ctaLabel" />
       </div>
     </section>
 

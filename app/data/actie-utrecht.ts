@@ -1,34 +1,22 @@
-import { freeWeekBenefit, openingsactieUtrecht, spotsLeft } from './openingsactie-utrecht'
+import { openingsactieUtrecht } from './openingsactie-utrecht'
 
 /**
  * `/actie-utrecht` — the compact, single-column version of the Utrecht
  * opening campaign, from the Claude Design handoff
  * `Openingsactie Utrecht v3.dc.html`. The handoff's hero video is left out.
  *
- * The number of places is shared with `/openingsactie-utrecht`, so the two
- * pages can't disagree about how many are left.
+ * The openingsactie it was built for — the first week free, for the first
+ * ten pupils, until 31 October 2026 — has ended, and with it the countdown,
+ * the places counter and the free-week saving. The page now offers the
+ * gratis proefles and nothing else, like `/openingsactie-utrecht`.
  */
 
-/** How many places the offer opened with; the progress bar is out of this. */
-export const totalSpots = 10
-
-/** When the offer ends: the last second of 31 October, Dutch time. */
-export const actieEnd = '2026-10-31T23:59:59+01:00'
-
 export const actieUtrecht = {
-  seoTitle: 'Openingsactie Utrecht: gratis proefles en eerste week gratis',
+  seoTitle: 'Bijles in Utrecht: claim je gratis proefles',
   seoDescription:
-    'Nieuw in Utrecht: plan een gratis proefles en krijg je eerste week bijles gratis. Alleen voor de eerste 10 leerlingen, geldig t/m 31 oktober.',
+    'Bijles in wiskunde, natuurkunde en scheikunde in Utrecht, bij jou thuis door universitaire bèta-studenten. Plan vrijblijvend een gratis proefles.',
 
   ctaLabel: 'Proefles claimen',
-
-  /** The countdown is appended after "nog". */
-  banner: 'Openingsactie Utrecht: eerste week bijles gratis · nog',
-  bannerFallback: 'Openingsactie Utrecht: eerste week bijles gratis · geldig t/m 31 oktober',
-  countdown: (d: number, hms: string) => `${d} ${d === 1 ? 'dag' : 'dagen'} ${hms}`,
-
-  headerSpots: `Nog ${spotsLeft} plekken`,
-  badge: `Nieuw in Utrecht · nog ${spotsLeft} plekken`,
 
   /** The hero's title and subtitle are `/openingsactie-utrecht`'s, so they can't drift. */
   title: openingsactieUtrecht.hero.title,
@@ -36,29 +24,14 @@ export const actieUtrecht = {
 
   claim: {
     kicker: 'Gratis proefles in Utrecht?',
-    title: 'Claim je plek hieronder 👇',
+    title: 'Claim je gratis proefles hieronder 👇',
   },
 
   form: {
-    progress: `${totalSpots - spotsLeft} van de ${totalSpots} plekken geclaimd`,
-    left: `Nog ${spotsLeft} over`,
     title: 'Vul je gegevens in en claim je gratis proefles',
   },
 
-  /** The middle one carries the saving, set in green; the rest are plain. */
-  promises: [
-    'Gratis proefles, altijd 100% vrijblijvend',
-    // `amount` is the most the free week can save, on the largest package.
-    {
-      before: 'Eerste week bijles gratis bij elk pakket, tot ',
-      amount: `€${Math.max(...Object.values(freeWeekBenefit))}`,
-      after: ' besparing',
-    },
-    'Bij jou thuis, door universitaire bèta-studenten',
-  ],
+  promises: openingsactieUtrecht.hero.promises,
 
   contactLead: 'Sneller contact?',
-
-  /** The small print at the foot of the amber proefles card. */
-  validUntil: 'Actie t/m 31 oktober. Vol = vol.',
 } as const

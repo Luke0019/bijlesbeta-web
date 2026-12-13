@@ -13,17 +13,9 @@
  */
 export default defineEventHandler((event) => {
   const { siteUrl } = useRuntimeConfig(event).public
-  const canonicalHost = (() => {
-    try {
-      return new URL(String(siteUrl)).host
-    }
-    catch {
-      return ''
-    }
-  })()
 
   const host = getRequestHost(event, { xForwardedHost: true })
-  const isCanonical = Boolean(canonicalHost) && host === canonicalHost
+  const isCanonical = isCanonicalHost(host, siteUrl)
 
   setHeader(event, 'content-type', 'text/plain; charset=utf-8')
 

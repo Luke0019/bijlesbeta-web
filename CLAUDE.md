@@ -387,6 +387,18 @@ all until it is set, so staging never reports into the live property. The live
 container is `GTM-MJCC44HR`; set it only on the domain that should own that
 data. There is deliberately no fallback when it is unset.
 
+**It also loads only on the canonical host** (`isCanonicalHost` in
+`shared/utils/canonical-host.ts`, the same rule `robots.txt` uses). The
+production deploy answers on its Forge alias `bijlesbeta.on-forge.com` too, with
+the live ID, and visits there were landing in the live Meta pixel, GA4 and
+Google Ads.
+
+**The live container can be read without access to Tag Manager.**
+`https://www.googletagmanager.com/gtm.js?id=GTM-MJCC44HR` carries every tag,
+trigger and variable as JSON (`var data = {"resource": …}`). Read it before
+writing anything here about what a tag fires on — this file was wrong about
+it once.
+
 `useCookieConsent` holds four levels — the live banner's `deny`, `analytics`
 and `accept`, plus `marketing` (ads without analytics), because the banner's
 settings view has a switch each for Statistieken and Marketing and two switches
@@ -480,12 +492,12 @@ page looks wrong while it happens.
   on success as well as failure so the gap is countable.
 - **`aanmelding_voltooid` also goes into the dataLayer**, under the same name,
   as a plain `{ event: … }` object — the form Tag Manager takes a custom event
-  in, and not the gtag-command case above. It is what the Meta pixel and any
-  Google Ads conversion tag in the container trigger on. The container's only
-  page trigger is `gtm.js`, a real page load, so the client-side navigation to
-  `/aanmelden/bedankt/` is invisible to it; trigger ad tags on the event, never
-  on that URL. Consent is enforced per tag in the container, through Consent
-  Mode — a Meta tag needs `ad_storage` as its additional consent check.
+  in, and not the gtag-command case above. **No tag in the container uses it**
+  (version 13): the ad tags trigger on `form_submit` instead, below. The
+  container's only page trigger is `gtm.js`, a real page load, so the
+  client-side navigation to `/aanmelden/bedankt/` is invisible to it; trigger
+  ad tags on an event, never on that URL. The Meta tags are Custom HTML and
+  gate themselves on `cookie_consent_level` rather than on Consent Mode.
 - **`/aanmelden/bedankt/` is the confirmation, not a block in the form.**
   `SignupForm` navigates there on `ok: true`, after the event has fired, so a
   reload of the page is a pageview and never a second conversion. It is
@@ -502,15 +514,19 @@ page looks wrong while it happens.
   `form_location`, `actie` and an `event_id`. Meta's Lead tag fires on it and
   on `form_submit` with `form_name: proefles` — none of the three is frequent
   enough alone to steer a Lead-optimised ad set, and the Utrecht ad set ran
-  for weeks on a Lead event that never fired. CompleteRegistration stays on
-  `aanmelding_voltooid`. A new contact link must call one of the two, or it
+  for weeks on a Lead event that never fired. A Contact tag fires on
+  `contact_click` as well. CompleteRegistration fires on `form_submit` with
+  `form_name: aanmelden`, as do the two Google Ads conversions on `aanmelden`
+  and `proefles`. A new contact link must call one of the two, or it
   is invisible to the ads as well as to PostHog.
 - **`user_data` is the only identifying thing in the dataLayer.** On
   `form_submit`, and only with a level that grants `ad_user_data`
   (`accept` or `marketing`), the e-mail and phone go in SHA-256-hashed for Meta advanced
   matching (`em`, `ph`) and Google enhanced conversions
   (`sha256_email_address`, `sha256_phone_number`). Never unhashed, never into
-  PostHog, never without that consent.
+  PostHog, never without that consent. As of container version 13 no tag
+  reads it yet — the Meta tags pass no `em`/`ph` and enhanced conversions are
+  off on the Ads tags — so the hashing is ready but not reaching anybody.
 - **A filled honeypot suppresses the event.** The endpoints answer `{ ok: true }`
   to a bot on purpose, so the server's answer can't be used to tell them apart;
   the form can, because it holds the field.
