@@ -12,7 +12,7 @@ import type { Vak } from '../composables/useVak'
  */
 
 /** How many pupils we can still place in Utrecht. Shown all over the page. */
-export const spotsLeft = 6
+export const spotsLeft = 4
 
 /** The busy months, worded once. */
 const highSeason = 'januari t/m mei'
@@ -124,7 +124,7 @@ export const laatstePlekkenUtrecht = {
  * covers all three subjects; and the team and the features, which are about
  * us rather than the subject.
  *
- * The places are one pool, so "nog 6 plekken voor scheikunde" is true of
+ * The places are one pool, so "nog 4 plekken voor scheikunde" is true of
  * each subject on its own page.
  */
 export function laatstePlekkenUtrechtFor(vak: Vak | null) {
