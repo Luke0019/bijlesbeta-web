@@ -30,10 +30,12 @@ useSeo({
          element with a fetch priority. The header is fixed over it (see
          `headerOverlay`), so the top padding is the header strip's own
          height — 92px, 131px and 152px at the three header breakpoints —
-         plus the band's own lead-in. -->
+         plus the band's own lead-in. The bottom padding carries 56px more
+         than the band's own, which is what `FeatureStrip` below overlaps the
+         picture by; without it the card would sit on the reassurance line. -->
     <section
       id="top"
-      class="relative isolate overflow-hidden bg-ink-900 px-[clamp(16px,4vw,24px)] pt-[140px] md:pt-[195px] desk:pt-[240px] pb-[clamp(56px,8vw,112px)]"
+      class="relative isolate overflow-hidden bg-ink-900 px-[clamp(16px,4vw,24px)] pt-[140px] md:pt-[195px] desk:pt-[240px] pb-[calc(clamp(56px,8vw,112px)+56px)]"
     >
       <img
         src="/img/home-hero.jpg"
@@ -78,13 +80,19 @@ useSeo({
       </div>
     </section>
 
-    <section
-      id="over"
-      class="bg-white px-[clamp(16px,4vw,24px)] pt-[clamp(56px,7vw,96px)] pb-[clamp(24px,3vw,40px)]"
-    >
-      <div class="mx-auto max-w-[1400px]">
-        <FeatureGrid />
-      </div>
+    <!-- The four reasons, as one card hanging 56px over the hero's bottom
+         edge. It is moved with a transform and a matching negative bottom
+         margin rather than a negative top margin, which would collapse
+         through this section and drag its white ground up over the
+         photograph. `flow-root` is there for the same reason at the other
+         end: without it the negative bottom margin collapses through too,
+         the section keeps its full height, and its white ground sits over
+         the first 56px of the vakken band — which on a phone, where that
+         band opens on 48px, cut the top off its kicker. `relative z-10` puts
+         the card above the hero, which is its own stacking context. The
+         vakken band supplies the space below. -->
+    <section id="over" class="relative z-10 flow-root bg-white px-[clamp(16px,4vw,24px)]">
+      <FeatureStrip class="-mb-14 -translate-y-14" />
     </section>
 
     <section

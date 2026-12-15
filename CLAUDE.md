@@ -698,6 +698,13 @@ depart from parity with the old site, so don't measure them back:
 - **`/docent-worden` shows `contact.email`**, not the applications address;
   `/api/solliciteren` still mails `NUXT_APPLICATIONS_EMAIL`.
 - **`stats` carries an optional `note`** under a number's label.
+- **The homepage's four reasons are a strip, not `FeatureGrid`.** `FeatureStrip`
+  is one card hanging 56px over the hero's bottom edge, printing each
+  feature's `short` line, so the subjects follow straight after the hero.
+  `FeatureGrid` — heading, four cards, the link to Over ons — is still what
+  the landings and `/kennisbank` mount. The h2 "Waarom onze leerlingen zo
+  tevreden zijn?" is kept `sr-only` on the homepage on purpose. The mock it
+  was built from is `design-explorations/homepage-na-hero-d.reference.html`.
 
 Still waiting on artwork: a sharper hero photo for `/over-ons` and the "boeken
 bij de voordeur" photo for `/tarieven`. The photo of Max on `/contact` was

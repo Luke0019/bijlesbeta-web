@@ -188,27 +188,35 @@ export const reassurance = '100% gratis, je zit nergens aan vast'
 /**
  * `icon` names a path drawn inline in FeatureCard — the design uses custom
  * line drawings rather than an icon set.
+ *
+ * `short` is the one-line version `FeatureStrip` prints on the homepage, where
+ * the four sit in a single card over the hero's bottom edge; `body` is what
+ * `FeatureGrid` prints everywhere else.
  */
 export const features = [
   {
     icon: 'board',
     title: 'De beste docenten',
     body: 'Onze docenten volgen een bèta-studie aan de universiteit en zijn zorgvuldig geselecteerd op kennis, motivatie en sociale vaardigheden.',
+    short: 'Geselecteerde bèta-studenten',
   },
   {
     icon: 'team',
     title: 'Een hecht team',
     body: 'We hebben persoonlijk contact met onze leerlingen én tussen de docenten onderling. Zo zorgen we samen voor een prettige en effectieve bijleservaring.',
+    short: 'Persoonlijk contact, korte lijntjes',
   },
   {
     icon: 'clock',
     title: 'Snel een docent',
     body: 'We schakelen snel, zodat jij direct kunt beginnen. Gemiddeld duurt het maar vijf dagen tussen je aanmelding en de proefles.',
+    short: 'Gemiddeld vijf dagen tot je proefles',
   },
   {
     icon: 'coins',
     title: 'Een eerlijke prijs',
     body: 'Ons bedrijf wordt gerund door studenten: professioneel georganiseerd, korte lijntjes en altijd een eerlijke prijs.',
+    short: 'Gerund door studenten',
   },
 ] as const
 
