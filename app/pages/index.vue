@@ -30,10 +30,12 @@ useSeo({
          element with a fetch priority. The header is fixed over it (see
          `headerOverlay`), so the top padding is the header strip's own
          height — 92px, 131px and 152px at the three header breakpoints —
-         plus the band's own lead-in. -->
+         plus the band's own lead-in. The bottom padding carries 56px more
+         than the band's own, which is what `FeatureStrip` below overlaps the
+         picture by; without it the card would sit on the reassurance line. -->
     <section
       id="top"
-      class="relative isolate overflow-hidden bg-ink-900 px-[clamp(16px,4vw,24px)] pt-[140px] md:pt-[195px] desk:pt-[240px] pb-[clamp(56px,8vw,112px)]"
+      class="relative isolate overflow-hidden bg-ink-900 px-[clamp(16px,4vw,24px)] pt-[140px] md:pt-[195px] desk:pt-[240px] pb-[calc(clamp(56px,8vw,112px)+56px)]"
     >
       <img
         src="/img/home-hero.jpg"
@@ -78,20 +80,40 @@ useSeo({
       </div>
     </section>
 
-    <section
-      id="over"
-      class="bg-white px-[clamp(16px,4vw,24px)] pt-[clamp(56px,7vw,96px)] pb-[clamp(24px,3vw,40px)]"
-    >
-      <div class="mx-auto max-w-[1400px]">
-        <FeatureGrid />
-      </div>
+    <!-- The four reasons, as one card hanging 56px over the hero's bottom
+         edge. It is moved with a transform and a matching negative bottom
+         margin rather than a negative top margin, which would collapse
+         through this section and drag its white ground up over the
+         photograph. `flow-root` is there for the same reason at the other
+         end: without it the negative bottom margin collapses through too,
+         the section keeps its full height, and its white ground sits over
+         the first 56px of the vakken band — which on a phone, where that
+         band opens on 48px, cut the top off its kicker. `relative z-10` puts
+         the card above the hero, which is its own stacking context. The
+         vakken band supplies the space below. -->
+    <section id="over" class="relative z-10 flow-root bg-white px-[clamp(16px,4vw,24px)]">
+      <FeatureStrip class="-mb-14 -translate-y-14" />
     </section>
 
     <section
       id="vakken"
       class="bg-white px-[clamp(16px,4vw,24px)] pt-[clamp(48px,6vw,76px)] pb-[clamp(56px,7vw,90px)]"
     >
-      <div class="mx-auto max-w-[1400px]">
+      <!-- The outline the three photographs are cut to: the inner shape of the
+           logo mark (`public/img/logo-mark.svg`), rescaled to a 0–1 box so it
+           stretches with whatever it clips. -->
+      <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="vak-bracket" clipPathUnits="objectBoundingBox">
+            <path
+              transform="scale(0.03584 0.02174) translate(-3.49 -3)"
+              d="M23.25,3a7.31,7.31,0,0,1,8.1,7.37,24.87,24.87,0,0,1-3.63,12.85l-1,1.7,1,1.52a21.69,21.69,0,0,1,3.63,12.21,24,24,0,0,1-1.45,8.24L6,49A30,30,0,0,0,7.1,40.81a27.88,27.88,0,0,0-1-7.43A25.92,25.92,0,0,0,3.49,27a30.92,30.92,0,0,0,2.62-6.82,29.94,29.94,0,0,0,1-7.64A28.44,28.44,0,0,0,6,4.55Z"
+            />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div class="mx-auto max-w-[1000px]">
         <div class="mb-[clamp(28px,3.5vw,42px)] text-center">
           <p class="kicker mb-2.5">Specialisten in Bèta</p>
           <h2 class="text-[28px] leading-[44px] tracking-[-0.025em]">Onze vakken op een rijtje</h2>
@@ -99,46 +121,69 @@ useSeo({
 
         <!-- Three across or one — an auto-fit track would land on a two-up
              state between the two, which the three subjects never sit well in. -->
-        <div class="grid grid-cols-1 gap-[clamp(16px,2vw,24px)] md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-9 md:grid-cols-3 md:gap-8">
           <article
             v-for="subject in subjectCards"
             :key="subject.slug"
-            class="flex flex-col overflow-hidden rounded-card border border-line-ink"
+            class="flex flex-col items-center text-center"
           >
-            <img
-              :src="subject.image"
-              :alt="subject.alt"
-              class="block aspect-video w-full object-cover"
-              loading="lazy"
+            <!-- The sand copy of the shape sits 18px right and 12px down of the
+                 photo; the figure's right margin gives that overhang back so
+                 the pair, not the photo alone, is what centres over the text. -->
+            <div
+              class="relative mr-[18px] mb-[26px] aspect-[27.9/46] w-[170px] before:absolute before:inset-0 before:translate-x-[18px] before:translate-y-3 before:bg-sand before:[clip-path:url(#vak-bracket)] md:w-[210px]"
             >
-            <div class="flex flex-1 flex-col items-center gap-3 p-6 text-center">
-              <h3 class="text-[19px] leading-[20px] tracking-[-0.02em]">{{ subject.name }}</h3>
-              <p class="mb-auto text-[15px] leading-[28px] text-ink-700">{{ subject.body }}</p>
-              <NuxtLink :to="landingPath(subject.slug)" class="btn-primary mt-2">
-                Kijk verder →
-              </NuxtLink>
+              <img
+                :src="subject.image"
+                :alt="subject.alt"
+                class="relative block h-full w-full object-cover [clip-path:url(#vak-bracket)]"
+                loading="lazy"
+              >
             </div>
+            <h3 class="mb-1 text-[22px] leading-[32px] tracking-[-0.02em]">{{ subject.name }}</h3>
+            <p class="mb-4 text-[15px] leading-[26px] text-ink-700">{{ subject.body }}</p>
+            <NuxtLink
+              :to="landingPath(subject.slug)"
+              class="inline-flex items-center gap-2 border-b-[1.5px] border-ink-900 pb-0.5 font-display text-[15px] leading-[22px] font-bold text-ink-900"
+            >
+              Bijles {{ subject.name.toLowerCase() }}
+              <svg class="h-3 w-[13px] flex-none" viewBox="0 0 15 14" aria-hidden="true">
+                <path d="M1 7h12M8 1.5 13.5 7 8 12.5" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </NuxtLink>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- The photograph at the full 1100px, with the copy in a card hung 150px
+         over its bottom edge — the same move as the strip under the hero, and
+         the reason the card takes `shadow-float`. On a phone the crop goes to
+         4:3 and the card overlaps by 48px, inset 12px from the photo's edges. -->
     <section id="verhaal" class="bg-white px-[clamp(16px,4vw,24px)] pb-[clamp(56px,7vw,90px)]">
-      <div
-        class="mx-auto grid max-w-[1100px] overflow-hidden rounded-card bg-sand [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]"
-      >
+      <div class="mx-auto max-w-[1100px]">
         <img
           src="/img/studenten.webp"
           alt="Leerlingen aan tafel tijdens de bijles"
-          class="block h-full min-h-[340px] w-full object-cover"
+          width="1200"
+          height="675"
+          class="block aspect-[4/3] w-full rounded-card object-cover object-[center_30%] md:aspect-[1100/440]"
           loading="lazy"
         >
-        <div class="px-[clamp(26px,3.5vw,48px)] py-[clamp(32px,4.5vw,58px)]">
-          <p class="kicker mb-2">{{ story.kicker }}</p>
-          <h2 class="mb-5 text-[clamp(23px,2.5vw,28px)] tracking-[-0.025em]">{{ story.title }}</h2>
-          <p class="mb-7 text-base leading-[1.75] text-ink-700">{{ story.body }}</p>
-          <NuxtLink to="/over-ons" class="btn-secondary gap-3 hover:border-brand-500 hover:bg-linen">
-            Lees ons verhaal →
+        <div
+          class="relative mx-3 -mt-12 rounded-card bg-white px-6 pt-[26px] pb-[30px] shadow-float md:mr-12 md:ml-auto md:-mt-[150px] md:w-[540px] md:px-11 md:pt-10 md:pb-11"
+        >
+          <p class="kicker mb-2.5">{{ story.kicker }}</p>
+          <h2 class="text-[clamp(23px,2.5vw,28px)] leading-[44px] tracking-[-0.025em]">{{ story.title }}</h2>
+          <p class="mt-3 mb-6 text-base leading-[28px] text-ink-700">{{ story.body }}</p>
+          <NuxtLink
+            to="/over-ons"
+            class="inline-flex items-center gap-2 border-b-[1.5px] border-ink-900 pb-0.5 font-display text-[15px] leading-[22px] font-bold text-ink-900"
+          >
+            Lees ons verhaal
+            <svg class="h-3 w-[13px] flex-none" viewBox="0 0 15 14" aria-hidden="true">
+              <path d="M1 7h12M8 1.5 13.5 7 8 12.5" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
           </NuxtLink>
         </div>
       </div>
