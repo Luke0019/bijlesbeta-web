@@ -1,0 +1,607 @@
+<!--
+  Ontwerpverkenning — Bijles Bèta
+  Title:     Homepagina, ons verhaal: vier richtingen met de logovorm
+  Source:    app/pages/index.vue (band #verhaal) · site.ts (story) · public/img
+  Date:      2026-12-15
+-->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepagina, ons verhaal: vier richtingen met de logovorm</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Open Sans';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('../public/fonts/open-sans-latin.woff2') format('woff2');
+    }
+
+    :root {
+      --amber: #ffbb00;
+      --amber-hover: #f0b000;
+      --amber-text: #8a6100;
+      --amber-tint: #fff4cc;
+      --star: #fec700;
+      --ink: #1d1d1b;
+      --ink-copy: #333333;
+      --ink-soft: rgba(29, 29, 27, 0.72);
+      --ink-mute: rgba(29, 29, 27, 0.55);
+      --line: rgba(29, 29, 27, 0.1);
+      --line-soft: #eae6dd;
+      --paper: #ffffff;
+      --linen: #f8f6ec;
+      --bg: #f5f3e9;
+      --sand: #f5f1e5;
+      --success: #26cb7c;
+      --danger: #cb2626;
+      --shadow-panel: 0 4px 34px 0 rgba(0, 0, 0, 0.1);
+      --shadow-float: 0 4px 14px 0 rgba(0, 0, 0, 0.2);
+      --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink-copy);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 160px;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 40px;
+      margin-bottom: 72px;
+    }
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber-tint);
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .doc-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .doc-subtitle {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 760px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-meta > div { display: flex; gap: 6px; }
+    .doc-meta b { color: var(--ink-copy); font-weight: 600; }
+
+    .doc-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .doc-switch button {
+      font: 700 13px/1 var(--font-display);
+      color: var(--ink-mute);
+      background: none;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .doc-switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+    .doc-switch button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    .variant { margin-bottom: 96px; }
+    .variant:last-of-type { margin-bottom: 0; }
+
+    .variant-head {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .variant-letter {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .variant-meta h2 {
+      font-family: var(--font-display);
+      margin: 2px 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .variant-tradeoff {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 820px;
+    }
+    .variant-tradeoff b { color: var(--ink); font-weight: 700; }
+
+    .preview-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+      margin: 0 auto;
+      transition: max-width 0.25s ease;
+    }
+    body[data-view='mobile'] .preview-frame { max-width: 390px; }
+    .preview-frame-bar {
+      background: var(--linen);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 700;
+    }
+    .preview {
+      container-type: inline-size;
+      container-name: preview;
+      min-height: 200px;
+    }
+
+    .variant-order {
+      margin: 20px 0 0;
+      padding: 14px 18px;
+      border: 1px dashed rgba(29, 29, 27, 0.25);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .variant-order b {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .variant-analysis {
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .analysis-block {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .analysis-block h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .analysis-block h4::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--success);
+    }
+    .analysis-block.is-risk h4::before { background: var(--danger); }
+    .analysis-block.is-pick h4::before { background: var(--amber); }
+    .analysis-block p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .decision {
+      margin-top: 112px;
+      padding: 40px 48px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 12px;
+    }
+    .decision h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 44px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+    .decision-sub {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .decision-cell b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .decision-cell span {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .page { padding: 40px 20px 80px; }
+      .doc-title { font-size: 32px; }
+      .variant-analysis { grid-template-columns: 1fr; }
+      .decision { padding: 28px 24px; }
+    }
+
+    .variant.is-reference .variant-letter { background: var(--paper); color: var(--ink); border: 1px solid var(--line); font-size: 15px; }
+
+    .bb { font-family: var(--font-body); color: #333; font-size: 15px; line-height: 28px; text-align: left; }
+    .bb h2, .bb h3, .bb p, .bb ul { margin: 0; padding: 0; }
+    .bb ul { list-style: none; }
+    .bb img { display: block; max-width: 100%; }
+    .bb i { font-style: normal; }
+    .bb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap; border-radius: 4px; padding: 14px 20px; font: 700 15px/11px var(--font-display); background: var(--amber); color: var(--ink); }
+    .bb-btn svg { width: 15px; height: 14px; flex: none; }
+    .bb-kicker { font: 700 18px/18px var(--font-display); color: var(--amber); margin-bottom: 10px !important; }
+    .bb-h2 { font: 700 28px/44px var(--font-display); letter-spacing: -0.025em; color: #333; text-wrap: balance; }
+    .bb-head { text-align: center; margin-bottom: 40px; }
+
+    @container preview (max-width: 760px) {
+      .bb-head { margin-bottom: 28px; }
+    }
+
+    .v0-band { background: #fff; padding: 0 28px 72px; }
+    .v0-card { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; border-radius: 8px; overflow: hidden; background: var(--sand); }
+    .bb .v0-card img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
+    .v0-text { padding: 52px 48px; }
+    .v0-text .bb-kicker { margin-bottom: 8px !important; }
+    .v0-text p.v0-body { font-size: 16px; line-height: 28px; color: var(--ink-mute); margin: 20px 0 28px; }
+    .v0-btn { display: inline-flex; align-items: center; gap: 12px; border-radius: 4px; padding: 14px 20px; font: 600 15px/11px var(--font-display); background: #fff; border: 1px solid rgba(0,0,0,.1); color: #333; }
+    @container preview (max-width: 760px) {
+      .v0-band { padding: 0 16px 48px; }
+      .v0-card { grid-template-columns: minmax(0, 1fr); }
+      .v0-text { padding: 32px 26px; }
+    }
+
+    .bb-link { display: inline-flex; align-items: center; gap: 8px; font: 700 15px/22px var(--font-display); color: var(--ink); border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+    .bb-link svg { width: 13px; height: 12px; flex: none; }
+    .bb-arrow { display: flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 4px; background: var(--amber); color: var(--ink); }
+    .bb-arrow svg { width: 15px; height: 14px; }
+
+
+    .vs-body { font-size: 16px; line-height: 28px; color: var(--ink-mute); max-width: 52ch; margin: 16px 0 24px !important; }
+    .vs-fig { position: relative; flex: none; aspect-ratio: 27.9 / 46; }
+    .vs-fig::before { content: ''; position: absolute; inset: 0; background: var(--sand); clip-path: url(#bb-bracket); }
+    .bb .vs-fig img { position: relative; width: 100%; height: 100%; max-width: none; object-fit: cover; clip-path: url(#bb-bracket); }
+
+    .va-band { background: #fff; padding: 16px 28px 96px; }
+    .va-wrap { max-width: 940px; margin: 0 auto; display: flex; align-items: center; gap: 96px; }
+    .va-wrap .vs-fig { width: 300px; margin-right: 24px; }
+    .va-wrap .vs-fig::before { transform: translate(24px, 16px); }
+    .bb .va-wrap .vs-fig img { object-position: 30% center; }
+    @container preview (max-width: 760px) {
+      .va-band { padding: 8px 16px 56px; }
+      .va-wrap { flex-direction: column; align-items: flex-start; gap: 36px; }
+      .va-wrap .vs-fig { width: 190px; align-self: center; margin-right: 18px; }
+      .va-wrap .vs-fig::before { transform: translate(18px, 12px); }
+    }
+
+    .vb-band { background: #fff; padding: 16px 28px 96px; }
+    .vb-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 72px; }
+    .vb-figs { display: flex; gap: 22px; flex: none; padding-right: 18px; }
+    .vb-figs .vs-fig { width: 210px; }
+    .vb-figs .vs-fig::before { transform: translate(18px, 12px); }
+    .vb-figs .vs-fig:nth-child(2) { margin-top: 64px; }
+    .bb .vb-figs .vs-fig:nth-child(1) img { object-position: 30% center; }
+    .bb .vb-figs .vs-fig:nth-child(2) img { object-position: 88% center; }
+    @container preview (max-width: 760px) {
+      .vb-band { padding: 8px 16px 56px; }
+      .vb-wrap { flex-direction: column; align-items: flex-start; gap: 36px; }
+      .vb-figs { align-self: center; gap: 14px; padding-right: 12px; }
+      .vb-figs .vs-fig { width: 140px; }
+      .vb-figs .vs-fig::before { transform: translate(12px, 8px); }
+      .vb-figs .vs-fig:nth-child(2) { margin-top: 40px; }
+    }
+
+    .vc-band { background: #fff; padding: 0 28px 88px; }
+    .vc-wrap { max-width: 1100px; margin: 0 auto; }
+    .bb .vc-wrap > img { width: 100%; aspect-ratio: 1100 / 440; object-fit: cover; object-position: center 30%; border-radius: 8px; }
+    .vc-card { position: relative; width: 540px; margin: -150px 48px 0 auto; background: #fff; border-radius: 8px; box-shadow: var(--shadow-float); padding: 40px 44px 44px; }
+    .vc-card .vs-body { margin-top: 12px !important; }
+    @container preview (max-width: 760px) {
+      .vc-band { padding: 0 16px 56px; }
+      .bb .vc-wrap > img { aspect-ratio: 4 / 3; }
+      .vc-card { width: auto; margin: -48px 12px 0; padding: 26px 24px 30px; }
+    }
+
+    .vd-outer { background: #fff; padding: 44px 0 116px; }
+    .vd-band { background: var(--sand); padding: 0 28px; }
+    .vd-wrap { max-width: 940px; margin: 0 auto; display: flex; align-items: center; gap: 88px; }
+    .vd-text { padding: 64px 0; }
+    .vd-wrap .vs-fig { width: 270px; margin: -44px 22px -44px 0; }
+    .vd-wrap .vs-fig::before { background: #fff; transform: translate(22px, 14px); }
+    .bb .vd-wrap .vs-fig img { object-position: 30% center; }
+    @container preview (max-width: 760px) {
+      .vd-outer { padding: 56px 0 56px; }
+      .vd-band { padding: 0 16px; }
+      .vd-wrap { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+      .vd-text { padding: 28px 0 40px; }
+      .vd-wrap .vs-fig { width: 180px; align-self: center; margin: -40px 16px 0 0; }
+      .vd-wrap .vs-fig::before { transform: translate(16px, 10px); }
+    }
+  </style>
+</head>
+<body data-view="desktop">
+  <main class="page">
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">Ontwerpverkenning</div>
+      <h1 class="doc-title">Homepagina, ons verhaal: vier richtingen met de logovorm</h1>
+      <p class="doc-subtitle">Het blok "Ons verhaal", direct onder de vakkenband die nu foto's in de logovorm heeft. Alle richtingen houden de kicker, de kop, de tekst en de link naar Over ons letterlijk; wat verschilt is de vorm en het aantal foto's en de grond waar het blok op ligt.</p>
+      <div class="doc-meta">
+        <div><b>Bron</b> app/pages/index.vue · site.ts (story) · public/img</div>
+        <div><b>Gemaakt</b> 2026-12-15</div>
+        <div><b>Richtingen</b> 4</div>
+      </div>
+      <div class="doc-tools">
+        <span>Bekijk als</span>
+        <div class="doc-switch" role="group" aria-label="Weergave">
+          <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-view="mobile" aria-pressed="false">Mobiel</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="variant is-reference">
+      <div class="variant-head">
+        <div class="variant-letter">Nu</div>
+        <div class="variant-meta">
+          <h2>Zo is het nu</h2>
+          <p class="variant-tradeoff">Ter vergelijking: het huidige blok. Een zandkleurige kaart, links de foto, rechts de tekst en een witte knop.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Huidig blok</div>
+        <div class="preview">
+<div class="bb v0">
+  <section class="v0-band">
+    <div class="v0-card">
+      <img src="../public/img/studenten.webp" alt="">
+      <div class="v0-text"><p class="bb-kicker">Al 9 jaar een begrip in de bèta Bijles</p><h2 class="bb-h2">Ons verhaal</h2><p class="v0-body">Bijles Bèta is ontstaan vanuit de afdeling wetenschap en techniek. Een kleine groep met ambitieuze studenten dacht dat het anders moest. Inmiddels staan onze docenten in meerdere studentensteden voor de klas. De bèta vakken verdienen het om met passie te worden overgedragen.</p><span class="v0-btn">Lees ons verhaal →</span></div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Ervoor en erna</b> Vakkenband met de logovorm · <i>dit blok</i> · cijfers · team · reviews · proefles · veelgestelde vragen.</p>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">A</div>
+        <div class="variant-meta">
+          <h2>Eén foto in de logovorm</h2>
+          <p class="variant-tradeoff"><b>Kiest voor</b> rust en samenhang: dezelfde vorm als bij de vakken, één keer en groter, op wit. <b>· Levert in</b> de zandkleurige kaart, en van de foto blijft één leerling over.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting A · voorbeeld</div>
+        <div class="preview">
+<div class="bb va">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><clipPath id="bb-bracket" clipPathUnits="objectBoundingBox"><path transform="scale(0.03584 0.02174) translate(-3.49 -3)" d="M23.25,3a7.31,7.31,0,0,1,8.1,7.37,24.87,24.87,0,0,1-3.63,12.85l-1,1.7,1,1.52a21.69,21.69,0,0,1,3.63,12.21,24,24,0,0,1-1.45,8.24L6,49A30,30,0,0,0,7.1,40.81a27.88,27.88,0,0,0-1-7.43A25.92,25.92,0,0,0,3.49,27a30.92,30.92,0,0,0,2.62-6.82,29.94,29.94,0,0,0,1-7.64A28.44,28.44,0,0,0,6,4.55Z"/></clipPath></defs></svg>
+  <section class="va-band">
+    <div class="va-wrap">
+      <div class="vs-fig"><img src="../public/img/studenten.webp" alt=""></div>
+      <div class="va-text"><p class="bb-kicker">Al 9 jaar een begrip in de bèta Bijles</p><h2 class="bb-h2">Ons verhaal</h2><p class="vs-body">Bijles Bèta is ontstaan vanuit de afdeling wetenschap en techniek. Een kleine groep met ambitieuze studenten dacht dat het anders moest. Inmiddels staan onze docenten in meerdere studentensteden voor de klas. De bèta vakken verdienen het om met passie te worden overgedragen.</p><span class="bb-link">Lees ons verhaal <svg viewBox="0 0 15 14" aria-hidden="true"><path d="M1 7h12M8 1.5 13.5 7 8 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Ervoor en erna</b> Vakkenband met de logovorm · <i>dit blok</i> · cijfers · team · reviews · proefles · veelgestelde vragen.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>Wat werkt</h4><p>Het blok leest als het vervolg op de vakkenband: zelfde vorm, zelfde schaduwvorm, zelfde tekstlink. Weinig onderdelen, veel wit.</p></div>
+        <div class="analysis-block is-risk"><h4>Risico</h4><p>De uitsnede laat één van de twee leerlingen zien. Twee blokken met dezelfde vorm onder elkaar kan als herhaling voelen.</p></div>
+        <div class="analysis-block is-pick"><h4>Kies dit als</h4><p>Je de logovorm als vaste beeldtaal van de homepagina wilt.</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">B</div>
+        <div class="variant-meta">
+          <h2>Twee logovormen, verspringend</h2>
+          <p class="variant-tradeoff"><b>Kiest voor</b> meer beeld: de leerlingen en de docent voor het bord naast elkaar, de tweede iets lager. <b>· Levert in</b> breedte voor de tekst.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting B · voorbeeld</div>
+        <div class="preview">
+<div class="bb vb">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><clipPath id="bb-bracket" clipPathUnits="objectBoundingBox"><path transform="scale(0.03584 0.02174) translate(-3.49 -3)" d="M23.25,3a7.31,7.31,0,0,1,8.1,7.37,24.87,24.87,0,0,1-3.63,12.85l-1,1.7,1,1.52a21.69,21.69,0,0,1,3.63,12.21,24,24,0,0,1-1.45,8.24L6,49A30,30,0,0,0,7.1,40.81a27.88,27.88,0,0,0-1-7.43A25.92,25.92,0,0,0,3.49,27a30.92,30.92,0,0,0,2.62-6.82,29.94,29.94,0,0,0,1-7.64A28.44,28.44,0,0,0,6,4.55Z"/></clipPath></defs></svg>
+  <section class="vb-band">
+    <div class="vb-wrap">
+      <div class="vb-text"><p class="bb-kicker">Al 9 jaar een begrip in de bèta Bijles</p><h2 class="bb-h2">Ons verhaal</h2><p class="vs-body">Bijles Bèta is ontstaan vanuit de afdeling wetenschap en techniek. Een kleine groep met ambitieuze studenten dacht dat het anders moest. Inmiddels staan onze docenten in meerdere studentensteden voor de klas. De bèta vakken verdienen het om met passie te worden overgedragen.</p><span class="bb-link">Lees ons verhaal <svg viewBox="0 0 15 14" aria-hidden="true"><path d="M1 7h12M8 1.5 13.5 7 8 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+      <div class="vb-figs"><div class="vs-fig"><img src="../public/img/studenten.webp" alt=""></div><div class="vs-fig"><img src="../public/img/bord.webp" alt=""></div></div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Ervoor en erna</b> Vakkenband met de logovorm · <i>dit blok</i> · cijfers · team · reviews · proefles · veelgestelde vragen.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>Wat werkt</h4><p>Twee foto's vertellen meer dan één: de les aan tafel en de docent voor het bord. De foto's staan rechts, dus het blok spiegelt ten opzichte van nu.</p></div>
+        <div class="analysis-block is-risk"><h4>Risico</h4><p>Na drie logovormen bij de vakken komen er hier nog twee bij; dat is veel van dezelfde vorm op één scherm. De bordfoto staat ook op Het bedrijf.</p></div>
+        <div class="analysis-block is-pick"><h4>Kies dit als</h4><p>Je het verhaal met meer dan één beeld wilt laten zien.</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">C</div>
+        <div class="variant-meta">
+          <h2>Brede foto, tekstkaart eroverheen</h2>
+          <p class="variant-tradeoff"><b>Kiest voor</b> de foto op volle grootte, met de tekst in een witte kaart die over de onderrand hangt. <b>· Levert in</b> de logovorm; dit blok doet er niet aan mee.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting C · voorbeeld</div>
+        <div class="preview">
+<div class="bb vc">
+  <section class="vc-band">
+    <div class="vc-wrap">
+      <img src="../public/img/studenten.webp" alt="">
+      <div class="vc-card"><p class="bb-kicker">Al 9 jaar een begrip in de bèta Bijles</p><h2 class="bb-h2">Ons verhaal</h2><p class="vs-body">Bijles Bèta is ontstaan vanuit de afdeling wetenschap en techniek. Een kleine groep met ambitieuze studenten dacht dat het anders moest. Inmiddels staan onze docenten in meerdere studentensteden voor de klas. De bèta vakken verdienen het om met passie te worden overgedragen.</p><span class="bb-link">Lees ons verhaal <svg viewBox="0 0 15 14" aria-hidden="true"><path d="M1 7h12M8 1.5 13.5 7 8 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Ervoor en erna</b> Vakkenband met de logovorm · <i>dit blok</i> · cijfers · team · reviews · proefles · veelgestelde vragen.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>Wat werkt</h4><p>De foto blijft heel en krijgt de meeste ruimte van alle richtingen. De overhangende kaart is dezelfde ingreep als de strook met voordelen onder de hero.</p></div>
+        <div class="analysis-block is-risk"><h4>Risico</h4><p>De foto is 1200 pixels breed en wordt hier op een scherp scherm zacht. Het blok is het hoogst van de vier.</p></div>
+        <div class="analysis-block is-pick"><h4>Kies dit als</h4><p>Je na de vakken juist afwisseling in vorm wilt.</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">D</div>
+        <div class="variant-meta">
+          <h2>Zandkleurige band, logovorm eroverheen</h2>
+          <p class="variant-tradeoff"><b>Kiest voor</b> een eigen grond: een zandkleurige band over de volle breedte, met de foto in de logovorm die er boven en onder uitsteekt. <b>· Levert in</b> compactheid; er komt wit boven en onder bij.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting D · voorbeeld</div>
+        <div class="preview">
+<div class="bb vd">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><clipPath id="bb-bracket" clipPathUnits="objectBoundingBox"><path transform="scale(0.03584 0.02174) translate(-3.49 -3)" d="M23.25,3a7.31,7.31,0,0,1,8.1,7.37,24.87,24.87,0,0,1-3.63,12.85l-1,1.7,1,1.52a21.69,21.69,0,0,1,3.63,12.21,24,24,0,0,1-1.45,8.24L6,49A30,30,0,0,0,7.1,40.81a27.88,27.88,0,0,0-1-7.43A25.92,25.92,0,0,0,3.49,27a30.92,30.92,0,0,0,2.62-6.82,29.94,29.94,0,0,0,1-7.64A28.44,28.44,0,0,0,6,4.55Z"/></clipPath></defs></svg>
+  <div class="vd-outer">
+  <section class="vd-band">
+    <div class="vd-wrap">
+      <div class="vd-text"><p class="bb-kicker">Al 9 jaar een begrip in de bèta Bijles</p><h2 class="bb-h2">Ons verhaal</h2><p class="vs-body">Bijles Bèta is ontstaan vanuit de afdeling wetenschap en techniek. Een kleine groep met ambitieuze studenten dacht dat het anders moest. Inmiddels staan onze docenten in meerdere studentensteden voor de klas. De bèta vakken verdienen het om met passie te worden overgedragen.</p><span class="bb-link">Lees ons verhaal <svg viewBox="0 0 15 14" aria-hidden="true"><path d="M1 7h12M8 1.5 13.5 7 8 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+      <div class="vs-fig"><img src="../public/img/studenten.webp" alt=""></div>
+    </div>
+  </section>
+  </div>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Ervoor en erna</b> Vakkenband met de logovorm · <i>dit blok</i> · cijfers · team · reviews · proefles · veelgestelde vragen.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>Wat werkt</h4><p>Het zand van het huidige blok blijft, de logovorm komt erbij. De band breekt de reeks witte blokken tussen vakken en cijfers.</p></div>
+        <div class="analysis-block is-risk"><h4>Risico</h4><p>De schaduwvorm is hier wit in plaats van zand, een tweede variant van dezelfde vorm. De uitstekende foto vraagt extra ruimte rond de band.</p></div>
+        <div class="analysis-block is-pick"><h4>Kies dit als</h4><p>Je het blok als rustpunt met een eigen kleur wilt houden.</p></div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h3>Hoe kies je een richting</h3>
+      <p class="decision-sub">Eén regel per richting.</p>
+      <div class="decision-grid">
+        <div class="decision-cell"><b>Als het rustig moet aansluiten →</b><span>A. Eén foto in de logovorm, op wit.</span></div>
+        <div class="decision-cell"><b>Als er meer beeld in moet →</b><span>B. Twee logovormen naast de tekst.</span></div>
+        <div class="decision-cell"><b>Als de foto heel moet blijven →</b><span>C. Brede foto met een tekstkaart.</span></div>
+        <div class="decision-cell"><b>Als het zand moet blijven →</b><span>D. Zandkleurige band met de logovorm.</span></div>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    document.querySelectorAll('.doc-switch button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        document.body.dataset.view = button.dataset.view;
+        document.querySelectorAll('.doc-switch button').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
