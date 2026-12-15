@@ -220,28 +220,32 @@ export const features = [
   },
 ] as const
 
-/** Blurb and photo per subject, for the cards on the homepage. */
+/**
+ * One line and a photo per subject, for the vakken band on the homepage. The
+ * line has to hold on a single row under a 210px photo, so keep it under
+ * roughly 34 characters.
+ */
 export const subjectCards = [
   {
     slug: 'wiskunde-groningen',
     name: 'Wiskunde',
     image: '/img/wiskunde.webp',
     alt: 'Bijles wiskunde Groningen',
-    body: 'Wiskunde is geen mysterie. Soms heb je alleen een klein duwtje in de rug nodig om het te zien.',
+    body: 'Wiskunde is geen mysterie.',
   },
   {
     slug: 'natuurkunde-groningen',
     name: 'Natuurkunde',
     image: '/img/natuurkunde.webp',
     alt: 'Bijles natuurkunde Groningen',
-    body: 'Achter elke formule zit een idee. Zodra je dat begrijpt, wordt natuurkunde echt interessant.',
+    body: 'Achter elke formule zit een idee.',
   },
   {
     slug: 'scheikunde-groningen',
     name: 'Scheikunde',
     image: '/img/scheikunde.webp',
     alt: 'Bijles scheikunde Groningen',
-    body: 'In scheikunde hangt alles samen als moleculen in een reactie. Begrijp het geheel, wij helpen je!',
+    body: 'In scheikunde hangt alles samen.',
   },
 ] as const
 

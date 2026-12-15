@@ -705,6 +705,16 @@ depart from parity with the old site, so don't measure them back:
   the landings and `/kennisbank` mount. The h2 "Waarom onze leerlingen zo
   tevreden zijn?" is kept `sr-only` on the homepage on purpose. The mock it
   was built from is `design-explorations/homepage-na-hero-d.reference.html`.
+- **The homepage's vakken band cuts its photos to the logo's bracket.** No
+  cards and no buttons: each subject is a photo clipped to the inner shape of
+  `logo-mark.svg` with a sand copy of the shape offset behind it, one line
+  from `subjectCards` and a text link. That line has to hold on a single row,
+  which is why `subjectCards[].body` is one short sentence now. The mock is
+  variant B in `design-explorations/homepage-vakken-fotos.html`.
+- **"Ons verhaal" on the homepage is a full-width photo with a card over it**,
+  not the sand two-up: the copy sits in a white `shadow-float` card hung 150px
+  over the photo's bottom edge (48px on a phone). The mock is variant C in
+  `design-explorations/homepage-verhaal.html`.
 
 Still waiting on artwork: a sharper hero photo for `/over-ons` and the "boeken
 bij de voordeur" photo for `/tarieven`. The photo of Max on `/contact` was
@@ -882,7 +892,9 @@ Three things differ:
   are marked with `›` rather than numbered, and the active entry is amber,
   bold *and* underlined. Ours numbers them and colours the active one only.
 
-Two signature image treatments from the boards are **not built yet**: photos
+Of the two signature image treatments from the boards, the bracket is built
+in one place only — the homepage's vakken band, without the outline ghost (it
+uses a filled sand copy). Everywhere else they are **not built yet**: photos
 masked into the logo's bracket shape with an offset ghost outline of the same
 bracket behind them (the Wiskunde board's "De stelling van wie?" band), and
 portraits in squircle blobs on a `linen` fill with a white border and
