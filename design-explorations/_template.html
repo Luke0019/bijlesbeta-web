@@ -1,0 +1,400 @@
+<!--
+  EXPLORATION TEMPLATE — Bijles Bèta (explore-design, brand init 2026-12-14)
+
+  Chrome in de huisstijl uit app/assets/css/main.css. Kopieer dit bestand naar
+  design-explorations/<korte-naam>.html, vul de header in en dupliceer het
+  .variant-blok per richting. Varianten schilderen binnen .preview met een eigen
+  prefix (.va-, .vb-, …); de chrome zelf niet per verkenning aanpassen.
+
+  Title:     {{ TITLE }}
+  Subtitle:  {{ SUBTITLE }}
+  Spec:      {{ SPEC_PATH }}
+  Date:      {{ DATE }}
+-->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ TITLE }}</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Open Sans';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('../public/fonts/open-sans-latin.woff2') format('woff2');
+    }
+
+    :root {
+      --amber: #ffbb00;
+      --amber-hover: #f0b000;
+      --amber-text: #8a6100;
+      --amber-tint: #fff4cc;
+      --star: #fec700;
+      --ink: #1d1d1b;
+      --ink-copy: #333333;
+      --ink-soft: rgba(29, 29, 27, 0.72);
+      --ink-mute: rgba(29, 29, 27, 0.55);
+      --line: rgba(29, 29, 27, 0.1);
+      --line-soft: #eae6dd;
+      --paper: #ffffff;
+      --linen: #f8f6ec;
+      --bg: #f5f3e9;
+      --sand: #f5f1e5;
+      --success: #26cb7c;
+      --danger: #cb2626;
+      --shadow-panel: 0 4px 34px 0 rgba(0, 0, 0, 0.1);
+      --shadow-float: 0 4px 14px 0 rgba(0, 0, 0, 0.2);
+      --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink-copy);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 160px;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 40px;
+      margin-bottom: 72px;
+    }
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber-tint);
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .doc-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .doc-subtitle {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 760px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-meta > div { display: flex; gap: 6px; }
+    .doc-meta b { color: var(--ink-copy); font-weight: 600; }
+
+    .doc-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .doc-switch button {
+      font: 700 13px/1 var(--font-display);
+      color: var(--ink-mute);
+      background: none;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .doc-switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+    .doc-switch button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    .variant { margin-bottom: 96px; }
+    .variant:last-of-type { margin-bottom: 0; }
+
+    .variant-head {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .variant-letter {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .variant-meta h2 {
+      font-family: var(--font-display);
+      margin: 2px 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .variant-tradeoff {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 820px;
+    }
+    .variant-tradeoff b { color: var(--ink); font-weight: 700; }
+
+    .preview-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+      margin: 0 auto;
+      transition: max-width 0.25s ease;
+    }
+    body[data-view='mobile'] .preview-frame { max-width: 390px; }
+    .preview-frame-bar {
+      background: var(--linen);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 700;
+    }
+    .preview {
+      container-type: inline-size;
+      container-name: preview;
+      min-height: 200px;
+    }
+
+    .variant-order {
+      margin: 20px 0 0;
+      padding: 14px 18px;
+      border: 1px dashed rgba(29, 29, 27, 0.25);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .variant-order b {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .variant-analysis {
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .analysis-block {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .analysis-block h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .analysis-block h4::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--success);
+    }
+    .analysis-block.is-risk h4::before { background: var(--danger); }
+    .analysis-block.is-pick h4::before { background: var(--amber); }
+    .analysis-block p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .decision {
+      margin-top: 112px;
+      padding: 40px 48px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 12px;
+    }
+    .decision h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 44px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+    .decision-sub {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .decision-cell b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .decision-cell span {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .page { padding: 40px 20px 80px; }
+      .doc-title { font-size: 32px; }
+      .variant-analysis { grid-template-columns: 1fr; }
+      .decision { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body data-view="desktop">
+  <main class="page">
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">Ontwerpverkenning</div>
+      <h1 class="doc-title">{{ TITLE }}</h1>
+      <p class="doc-subtitle">{{ SUBTITLE }}</p>
+      <div class="doc-meta">
+        <div><b>Bron</b> {{ SPEC_PATH }}</div>
+        <div><b>Gemaakt</b> {{ DATE }}</div>
+        <div><b>Richtingen</b> 4</div>
+      </div>
+      <div class="doc-tools">
+        <span>Bekijk als</span>
+        <div class="doc-switch" role="group" aria-label="Weergave">
+          <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-view="mobile" aria-pressed="false">Mobiel</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">A</div>
+        <div class="variant-meta">
+          <h2>{{ VARIANT_A_NAME }}</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> {{ A_OPTIMIZES_FOR }} <b>· Levert in</b> {{ A_TRADEOFF }}
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting A · voorbeeld</div>
+        <div class="preview"></div>
+      </div>
+      <p class="variant-order"><b>Daarna op de pagina</b> {{ A_ORDER }}</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>{{ A_WHAT_WORKS }}</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>{{ A_RISKS }}</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>{{ A_PICK_IF }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h3>Hoe kies je een richting</h3>
+      <p class="decision-sub">Eén regel per richting.</p>
+      <div class="decision-grid">
+        <div class="decision-cell"><b>Als je wilt →</b><span>{{ A_PICK_IF }}</span></div>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    document.querySelectorAll('.doc-switch button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        document.body.dataset.view = button.dataset.view;
+        document.querySelectorAll('.doc-switch button').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!--
+  Homepagina, de band na de hero: vier richtingen
+  Bron:   app/components/FeatureGrid.vue · app/data/site.ts · app/data/tutors.ts
+  Datum:  2026-12-14
+  Gemaakt uit design-explorations/_template.html (explore-design)
+-->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepagina, de band na de hero: vier richtingen</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Open Sans';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('../public/fonts/open-sans-latin.woff2') format('woff2');
+    }
+
+    :root {
+      --amber: #ffbb00;
+      --amber-hover: #f0b000;
+      --amber-text: #8a6100;
+      --amber-tint: #fff4cc;
+      --star: #fec700;
+      --ink: #1d1d1b;
+      --ink-copy: #333333;
+      --ink-soft: rgba(29, 29, 27, 0.72);
+      --ink-mute: rgba(29, 29, 27, 0.55);
+      --line: rgba(29, 29, 27, 0.1);
+      --line-soft: #eae6dd;
+      --paper: #ffffff;
+      --linen: #f8f6ec;
+      --bg: #f5f3e9;
+      --sand: #f5f1e5;
+      --success: #26cb7c;
+      --danger: #cb2626;
+      --shadow-panel: 0 4px 34px 0 rgba(0, 0, 0, 0.1);
+      --shadow-float: 0 4px 14px 0 rgba(0, 0, 0, 0.2);
+      --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink-copy);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 160px;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 40px;
+      margin-bottom: 72px;
+    }
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber-tint);
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .doc-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .doc-subtitle {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 760px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-meta > div { display: flex; gap: 6px; }
+    .doc-meta b { color: var(--ink-copy); font-weight: 600; }
+
+    .doc-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .doc-switch button {
+      font: 700 13px/1 var(--font-display);
+      color: var(--ink-mute);
+      background: none;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .doc-switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+    .doc-switch button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    .variant { margin-bottom: 96px; }
+    .variant:last-of-type { margin-bottom: 0; }
+
+    .variant-head {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .variant-letter {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .variant-meta h2 {
+      font-family: var(--font-display);
+      margin: 2px 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .variant-tradeoff {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 820px;
+    }
+    .variant-tradeoff b { color: var(--ink); font-weight: 700; }
+
+    .preview-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+      margin: 0 auto;
+      transition: max-width 0.25s ease;
+    }
+    body[data-view='mobile'] .preview-frame { max-width: 390px; }
+    .preview-frame-bar {
+      background: var(--linen);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 700;
+    }
+    .preview {
+      container-type: inline-size;
+      container-name: preview;
+      min-height: 200px;
+    }
+
+    .variant-order {
+      margin: 20px 0 0;
+      padding: 14px 18px;
+      border: 1px dashed rgba(29, 29, 27, 0.25);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .variant-order b {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .variant-analysis {
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .analysis-block {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .analysis-block h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .analysis-block h4::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--success);
+    }
+    .analysis-block.is-risk h4::before { background: var(--danger); }
+    .analysis-block.is-pick h4::before { background: var(--amber); }
+    .analysis-block p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .decision {
+      margin-top: 112px;
+      padding: 40px 48px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 12px;
+    }
+    .decision h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 44px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+    .decision-sub {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .decision-cell b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .decision-cell span {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .page { padding: 40px 20px 80px; }
+      .doc-title { font-size: 32px; }
+      .variant-analysis { grid-template-columns: 1fr; }
+      .decision { padding: 28px 24px; }
+    }
+
+    .variant.is-reference .variant-letter { background: var(--paper); color: var(--ink); border: 1px solid var(--line); font-size: 15px; }
+
+    .bb { font-family: var(--font-body); color: #333; font-size: 15px; line-height: 28px; text-align: left; }
+    .bb h2, .bb h3, .bb p, .bb ul { margin: 0; padding: 0; }
+    .bb ul { list-style: none; }
+    .bb img { display: block; max-width: 100%; }
+    .bb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap; border-radius: 4px; padding: 14px 20px; font: 700 15px/11px var(--font-display); background: var(--amber); color: var(--ink); }
+    .bb-btn svg { width: 15px; height: 14px; flex: none; }
+    .bb-btn-lg { padding: 20px 24px; }
+    .bb-note { font-size: 12px; line-height: 18px; color: var(--ink-mute); }
+    .bb-note b { color: #333; font-weight: 700; }
+    .bb-note.is-inverse { color: #a8a29a; }
+    .bb-note.is-inverse b { color: #fff; }
+    .bb-kicker { font: 700 18px/18px var(--font-display); color: var(--amber); margin-bottom: 10px !important; }
+    .bb-h2 { font: 700 28px/44px var(--font-display); letter-spacing: -0.025em; color: #333; text-wrap: balance; }
+    .bb-head { text-align: center; margin-bottom: 40px; }
+    .bb-head.is-left { text-align: left; margin-bottom: 20px; }
+    .bb-icon { height: 46px; width: auto; align-self: flex-start; }
+    .bb-more { text-align: center; margin-top: 40px !important; font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink); }
+    .bb-more.is-left { text-align: left; }
+    .bb-more span { border-bottom: 1.5px solid var(--ink); padding-bottom: 3px; }
+    .bb-heroslice { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); padding: 26px 28px 44px; }
+    .bb-heroslice > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 78%; }
+    .bb-heroslice::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(29, 29, 27, 0.88), rgba(29, 29, 27, 0.6) 52%, rgba(29, 29, 27, 0.1)); }
+    .bb-heroslice-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 1100px; margin: 0 auto; }
+    .bb-heroslice.is-deep { padding-bottom: 104px; }
+
+    @container preview (max-width: 760px) {
+      .bb-heroslice { padding: 20px 16px 32px; }
+      .bb-heroslice::before { background: rgba(29, 29, 27, 0.72); }
+      .bb-heroslice.is-deep { padding-bottom: 84px; }
+      .bb-head { margin-bottom: 28px; }
+      .bb-h2 { font-size: 26px; line-height: 38px; }
+      .bb-more { margin-top: 28px !important; }
+    }
+
+    .v0-band { background: #fff; padding: 64px 28px 48px; }
+    .v0-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
+    .v0-tile { display: flex; flex-direction: column; gap: 12px; padding: 26px 24px; border: 1px solid var(--line); border-radius: 8px; }
+    .v0-tile h3 { font: 700 19px/26px var(--font-display); letter-spacing: -0.01em; color: #333; margin-top: 8px; }
+    .v0-tile p { font-size: 13px; line-height: 1.5; color: var(--ink-mute); }
+
+    @container preview (max-width: 760px) {
+      .v0-band { padding: 40px 16px 36px; }
+      .v0-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .v0-tile h3 { font-size: 16px; }
+    }
+
+    .va-band { background: #fff; padding: 64px 28px 48px; }
+    .va-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1180px; margin: 0 auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .va-item { padding: 30px 28px 32px; border-left: 1px solid var(--line); }
+    .va-item:first-child { border-left: 0; padding-left: 0; }
+    .va-item:last-child { padding-right: 0; }
+    .va-num { font: 700 32px/44px var(--font-display); letter-spacing: -0.025em; color: #333; white-space: nowrap; }
+    .va-num small { font: 600 15px/22px var(--font-body); letter-spacing: 0; color: var(--ink-mute); }
+    .va-cap { font-size: 13px; line-height: 20px; color: var(--ink-mute); }
+    .va-bar { display: block; width: 32px; height: 3px; margin: 18px 0 16px; background: var(--amber); }
+    .va-item h3 { font: 700 19px/26px var(--font-display); letter-spacing: -0.01em; color: #333; margin-bottom: 8px; }
+    .va-body { font-size: 13px; line-height: 1.5; color: var(--ink-mute); }
+
+    @container preview (max-width: 760px) {
+      .va-band { padding: 40px 16px 36px; }
+      .va-grid { grid-template-columns: repeat(2, 1fr); }
+      .va-item { padding: 20px 0 22px 16px; }
+      .va-item:nth-child(odd) { border-left: 0; padding-left: 0; padding-right: 16px; }
+      .va-item:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .va-num { font-size: 26px; line-height: 36px; }
+      .va-bar { margin: 12px 0; }
+      .va-item h3 { font-size: 16px; line-height: 22px; }
+      .va-body { display: none; }
+    }
+
+    .vb-band { background: #fff; padding: 72px 28px; }
+    .vb-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .vb-photo { border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1.08; }
+    .vb-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+    .vb-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); }
+    .vb-list li:last-child { border-bottom: 1px solid var(--line); }
+    .vb-list .bb-icon { height: 40px; justify-self: center; }
+    .vb-list h3 { font: 700 19px/26px var(--font-display); letter-spacing: -0.01em; color: #333; margin-bottom: 4px; }
+    .vb-list p { font-size: 13px; line-height: 1.5; color: var(--ink-mute); }
+    .vb-copy .bb-more { margin-top: 28px !important; }
+
+    @container preview (max-width: 760px) {
+      .vb-band { padding: 0 0 36px; }
+      .vb-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .vb-photo { border-radius: 0; aspect-ratio: 16 / 10; }
+      .vb-copy { padding: 0 16px; }
+      .vb-list li { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px 0; }
+      .vb-list .bb-icon { height: 32px; }
+      .vb-list h3 { font-size: 16px; }
+    }
+
+    .vc-band { background: #fff; padding: 64px 28px; }
+    .vc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
+    .vc-lead { display: flex; flex-direction: column; padding: 36px; background: var(--linen); border: 1px solid var(--line); border-radius: 8px; }
+    .vc-lead h3 { font: 700 22px/44px var(--font-display); letter-spacing: -0.02em; color: #333; margin-top: 12px; }
+    .vc-lead > p { font-size: 15px; line-height: 28px; color: var(--ink-mute); max-width: 44ch; }
+    .vc-faces { display: flex; align-items: center; gap: 18px; margin-top: auto; padding-top: 32px; }
+    .vc-stack { display: flex; }
+    .vc-stack img { width: 60px; height: 60px; object-fit: cover; border-radius: 31%; border: 3px solid #fff; background: var(--sand); box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.12); margin-left: -12px; }
+    .vc-stack img:first-child { margin-left: 0; }
+    .vc-faces p { display: flex; flex-direction: column; }
+    .vc-faces b { font: 700 16px/22px var(--font-display); color: #222; }
+    .vc-faces span { font-size: 13px; line-height: 18px; color: var(--ink-mute); }
+    .vc-lead .bb-more { margin-top: 24px !important; }
+    .vc-side { display: grid; gap: 16px; }
+    .vc-tile { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 20px; align-items: start; padding: 24px; border: 1px solid var(--line); border-radius: 8px; }
+    .vc-tile .bb-icon { height: 38px; justify-self: center; }
+    .vc-tile h3 { font: 700 19px/26px var(--font-display); letter-spacing: -0.01em; color: #333; margin-bottom: 4px; }
+    .vc-tile p { font-size: 13px; line-height: 1.5; color: var(--ink-mute); }
+
+    @container preview (max-width: 760px) {
+      .vc-band { padding: 40px 16px 36px; }
+      .vc-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .vc-lead { padding: 22px 20px; }
+      .vc-lead h3 { font-size: 19px; line-height: 32px; }
+      .vc-lead > p { font-size: 14px; line-height: 24px; }
+      .vc-faces { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 22px; }
+      .vc-stack img { width: 52px; height: 52px; }
+      .vc-side { gap: 12px; }
+      .vc-tile { grid-template-columns: 36px minmax(0, 1fr); gap: 14px; padding: 16px; }
+      .vc-tile .bb-icon { height: 30px; }
+      .vc-tile h3 { font-size: 16px; }
+    }
+
+    .vd-band { background: #fff; padding: 0 28px; }
+    .vd-strip { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1180px; margin: 0 auto; transform: translateY(-56px); margin-bottom: -56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-float); padding: 24px 8px; }
+    .vd-item { display: flex; align-items: center; gap: 16px; padding: 4px 20px; border-left: 1px solid var(--line); }
+    .vd-item:first-child { border-left: 0; }
+    .vd-item .bb-icon { height: 38px; align-self: center; flex: none; }
+    .vd-item h3 { font: 700 16px/22px var(--font-display); letter-spacing: -0.01em; color: #333; }
+    .vd-item p { font-size: 13px; line-height: 18px; color: var(--ink-mute); }
+    .vd-next { max-width: 1180px; margin: 0 auto; padding-top: 56px; }
+    .vd-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-height: 250px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .vd-cards article { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .vd-cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .vd-cards h3 { font: 700 19px/20px var(--font-display); letter-spacing: -0.02em; color: #333; text-align: center; padding: 24px 0 40px; }
+
+    @container preview (max-width: 760px) {
+      .vd-band { padding: 0 16px; }
+      .vd-strip { grid-template-columns: repeat(2, 1fr); padding: 6px 4px; }
+      .vd-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 12px; }
+      .vd-item:nth-child(odd) { border-left: 0; }
+      .vd-item:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .vd-item .bb-icon { height: 30px; align-self: flex-start; }
+      .vd-item h3 { font-size: 15px; line-height: 20px; }
+      .vd-item p { font-size: 12px; line-height: 17px; }
+      .vd-next { padding-top: 40px; }
+      .vd-cards { grid-template-columns: minmax(0, 1fr); max-height: 210px; }
+    }
+  </style>
+</head>
+<body data-view="desktop">
+  <main class="page">
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">Ontwerpverkenning</div>
+      <h1 class="doc-title">Homepagina, de band na de hero: vier richtingen</h1>
+      <p class="doc-subtitle">De hero blijft zoals hij is. Dit gaat over wat er direct onder komt: de band met de vier voordelen. Alle richtingen gebruiken dezelfde vier voordelen; wat verschilt is de opbouw, de dichtheid en wat de nadruk krijgt.</p>
+      <div class="doc-meta">
+        <div><b>Bron</b> app/components/FeatureGrid.vue · app/data/site.ts</div>
+        <div><b>Gemaakt</b> 2026-12-14</div>
+        <div><b>Richtingen</b> 4</div>
+      </div>
+      <div class="doc-tools">
+        <span>Bekijk als</span>
+        <div class="doc-switch" role="group" aria-label="Weergave">
+          <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-view="mobile" aria-pressed="false">Mobiel</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="variant is-reference">
+      <div class="variant-head">
+        <div class="variant-letter">Nu</div>
+        <div class="variant-meta">
+          <h2>Zo is het nu</h2>
+          <p class="variant-tradeoff">Ter vergelijking: de huidige band, met de onderrand van de hero erboven. Vier gelijke kaarten onder een gecentreerde kop.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Huidige band</div>
+        <div class="preview">
+<div class="bb v0">
+  <div class="bb-heroslice ">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="v0-band">
+    <div class="bb-head "><p class="bb-kicker">De B van Bijles, Bèta, Bekwaamheid en Begrip</p><h2 class="bb-h2">Waarom onze leerlingen zo tevreden zijn?</h2></div>
+    <div class="v0-grid">
+      <article class="v0-tile"><img class="bb-icon" src="../public/img/feature-board.svg" alt=""><h3>De beste docenten</h3><p>Onze docenten volgen een bèta-studie aan de universiteit en zijn zorgvuldig geselecteerd op kennis, motivatie en sociale vaardigheden.</p></article><article class="v0-tile"><img class="bb-icon" src="../public/img/feature-team.svg" alt=""><h3>Een hecht team</h3><p>We hebben persoonlijk contact met onze leerlingen én tussen de docenten onderling. Zo zorgen we samen voor een prettige en effectieve bijleservaring.</p></article><article class="v0-tile"><img class="bb-icon" src="../public/img/feature-clock.svg" alt=""><h3>Snel een docent</h3><p>We schakelen snel, zodat jij direct kunt beginnen. Gemiddeld duurt het maar vijf dagen tussen je aanmelding en de proefles.</p></article><article class="v0-tile"><img class="bb-icon" src="../public/img/feature-coins.svg" alt=""><h3>Een eerlijke prijs</h3><p>Ons bedrijf wordt gerund door studenten: professioneel georganiseerd, korte lijntjes en altijd een eerlijke prijs.</p></article>
+    </div>
+    <p class="bb-more"><span>Lees meer over ons</span>&nbsp;&nbsp;→</p>
+  </section>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">A</div>
+        <div class="variant-meta">
+          <h2>Cijfers voorop</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> concreet bewijs: elk voordeel opent met het getal dat het waarmaakt. <b>· Levert in</b> de eigen tekeningen (de iconen vervallen) en vier getallen die iemand actueel moet houden.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting A · voorbeeld</div>
+        <div class="preview">
+<div class="bb va">
+  <div class="bb-heroslice ">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="va-band">
+    <div class="bb-head "><p class="bb-kicker">De B van Bijles, Bèta, Bekwaamheid en Begrip</p><h2 class="bb-h2">Waarom onze leerlingen zo tevreden zijn?</h2></div>
+    <div class="va-grid">
+      <article class="va-item"><p class="va-num">100%</p><p class="va-cap">universitair bèta-student</p><i class="va-bar"></i><h3>De beste docenten</h3><p class="va-body">Onze docenten volgen een bèta-studie aan de universiteit en zijn zorgvuldig geselecteerd op kennis, motivatie en sociale vaardigheden.</p></article><article class="va-item"><p class="va-num">27</p><p class="va-cap">docenten in ons team</p><i class="va-bar"></i><h3>Een hecht team</h3><p class="va-body">We hebben persoonlijk contact met onze leerlingen én tussen de docenten onderling. Zo zorgen we samen voor een prettige en effectieve bijleservaring.</p></article><article class="va-item"><p class="va-num">5 dagen</p><p class="va-cap">van aanmelding tot proefles</p><i class="va-bar"></i><h3>Snel een docent</h3><p class="va-body">We schakelen snel, zodat jij direct kunt beginnen. Gemiddeld duurt het maar vijf dagen tussen je aanmelding en de proefles.</p></article><article class="va-item"><p class="va-num"><small>vanaf</small> €25</p><p class="va-cap">per uur, met een pakket</p><i class="va-bar"></i><h3>Een eerlijke prijs</h3><p class="va-body">Ons bedrijf wordt gerund door studenten: professioneel georganiseerd, korte lijntjes en altijd een eerlijke prijs.</p></article>
+    </div>
+    <p class="bb-more"><span>Lees meer over ons</span>&nbsp;&nbsp;→</p>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> De cijferband lager (27 · 400+ · 45.000 km) herhaalt dan het getal 27; die band kan korter of weg.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>Een bezoeker die alleen scant, leest in één oogopslag "27 docenten, 5 dagen, vanaf €25". De prijs staat voor het eerst op de homepagina, en dat is de vraag die ouders als eerste hebben.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>"100%" en "5 dagen" zijn afgeleid uit bestaande tekst, niet uit een telling; ze moeten kloppen en blijven kloppen. Een prijs zo vroeg kan ook afschrikken voordat de waarde is uitgelegd.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>Je denkt dat bezoekers afhaken omdat de pagina te vaag blijft over tijd en geld.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">B</div>
+        <div class="variant-meta">
+          <h2>Foto en lijst</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> warmte en leesrust: een foto van de mensen erachter naast een lijst die je van boven naar beneden leest. <b>· Levert in</b> hoogte op desktop: de band wordt bijna anderhalf keer zo hoog en de vakken zakken verder omlaag.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting B · voorbeeld</div>
+        <div class="preview">
+<div class="bb vb">
+  <div class="bb-heroslice ">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="vb-band">
+    <div class="vb-inner">
+      <div class="vb-photo"><img src="../public/img/persoonlijk-contact.webp" alt=""></div>
+      <div class="vb-copy">
+        <div class="bb-head is-left"><p class="bb-kicker">De B van Bijles, Bèta, Bekwaamheid en Begrip</p><h2 class="bb-h2">Waarom onze leerlingen zo tevreden zijn?</h2></div>
+        <ul class="vb-list">
+          <li><img class="bb-icon" src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Onze docenten volgen een bèta-studie aan de universiteit en zijn zorgvuldig geselecteerd op kennis, motivatie en sociale vaardigheden.</p></div></li><li><img class="bb-icon" src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>We hebben persoonlijk contact met onze leerlingen én tussen de docenten onderling. Zo zorgen we samen voor een prettige en effectieve bijleservaring.</p></div></li><li><img class="bb-icon" src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>We schakelen snel, zodat jij direct kunt beginnen. Gemiddeld duurt het maar vijf dagen tussen je aanmelding en de proefles.</p></div></li><li><img class="bb-icon" src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Ons bedrijf wordt gerund door studenten: professioneel georganiseerd, korte lijntjes en altijd een eerlijke prijs.</p></div></li>
+        </ul>
+        <p class="bb-more"><span>Lees meer over ons</span>&nbsp;&nbsp;→</p>
+      </div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> "Ons verhaal" lager op de pagina is ook foto naast tekst; twee van die banden vlak na elkaar wordt eentonig, dus die schuift op of krijgt een andere vorm.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>Het voordeel "gerund door studenten" krijgt een gezicht in plaats van een icoon. De linksgelijnde kop en lijst lezen rustiger dan vier kolommen met elk vier regels kleine tekst.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>De foto is 1024px breed en wordt op een groot scherm zacht; er is een scherpere versie nodig. Op mobiel staat er na de herofoto meteen weer een foto, al is de band daar korter dan de vier gestapelde kaarten van nu.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>De pagina persoonlijker moet voelen en je de lengte op de koop toe neemt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">C</div>
+        <div class="variant-meta">
+          <h2>Docenten uitgelicht</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> rangorde: de docenten zijn het onderscheid, dus dat voordeel krijgt het grote vlak en echte gezichten. <b>· Levert in</b> gelijkwaardigheid: team, snelheid en prijs worden bijzaak in een smalle kolom.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting C · voorbeeld</div>
+        <div class="preview">
+<div class="bb vc">
+  <div class="bb-heroslice ">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="vc-band">
+    <div class="bb-head "><p class="bb-kicker">De B van Bijles, Bèta, Bekwaamheid en Begrip</p><h2 class="bb-h2">Waarom onze leerlingen zo tevreden zijn?</h2></div>
+    <div class="vc-grid">
+      <article class="vc-lead">
+        <img class="bb-icon" src="../public/img/feature-board.svg" alt="">
+        <h3>De beste docenten</h3>
+        <p>Onze docenten volgen een bèta-studie aan de universiteit en zijn zorgvuldig geselecteerd op kennis, motivatie en sociale vaardigheden.</p>
+        <div class="vc-faces">
+          <div class="vc-stack"><img src="https://mijn.bijlesbeta.nl/storage/provider-pictures/UqkLegFRuaVm1oWF17SRXJ6tzzu9rh491DW3aMiH.jpg" alt="Sander"><img src="https://mijn.bijlesbeta.nl/storage/provider-pictures/VSUkZ14FOtqbBifvqv6RJWWuTVK6RcPWno5mjPTG.jpg" alt="Ylou"><img src="https://mijn.bijlesbeta.nl/storage/provider-pictures/Y5nfvpeTH5rGyAy0pENE3DNE93LE7epTCYpd2HWx.jpg" alt="Thijmen"><img src="https://mijn.bijlesbeta.nl/storage/provider-pictures/iqz9LnXrVMEBVtSoGPVG9jeiS2H2agW1b8KBS7pk.jpg" alt="Sanne"><img src="https://mijn.bijlesbeta.nl/storage/provider-pictures/cA4sOVDYcLUwY5OMbjSdFiDDbT6D9QllSmSkFQ1v.jpg" alt="Robin"><img src="https://mijn.bijlesbeta.nl/storage/provider-pictures/2B7XMtAaEvJk0i1GR91W0UduAiJCJUXmixTzCKeG.jpg" alt="Jelle"></div>
+          <p><b>27 docenten</b><span>in ons team</span></p>
+        </div>
+        <p class="bb-more is-left"><span>Ons team</span>&nbsp;&nbsp;→</p>
+      </article>
+      <div class="vc-side">
+        <article class="vc-tile"><img class="bb-icon" src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>We hebben persoonlijk contact met onze leerlingen én tussen de docenten onderling. Zo zorgen we samen voor een prettige en effectieve bijleservaring.</p></div></article><article class="vc-tile"><img class="bb-icon" src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>We schakelen snel, zodat jij direct kunt beginnen. Gemiddeld duurt het maar vijf dagen tussen je aanmelding en de proefles.</p></div></article><article class="vc-tile"><img class="bb-icon" src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Ons bedrijf wordt gerund door studenten: professioneel georganiseerd, korte lijntjes en altijd een eerlijke prijs.</p></div></article>
+      </div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> Het teamblok lager ("Ontmoet je toekomstige docent") zegt dan hetzelfde en kan vervallen; dat maakt de pagina een band korter.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>Het oog heeft één startpunt in plaats van vier gelijke kaarten. De gezichten komen live uit het portaal, dus een nieuwe docent verschijnt vanzelf.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>De portalfoto's zijn portretten tegen een muur; klein in een rij werkt dat goed, maar de eerste zes zijn niet gekozen. Deze band staat ook op de vakpagina's en de kennisbank; de vakpagina's hebben al een eigen teamblok.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>"universitaire bèta-studenten" het sterkste argument is en je dat direct na de hero wilt bewijzen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">D</div>
+        <div class="variant-meta">
+          <h2>Smalle strook</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> tempo: de vier voordelen in één kaart over de rand van de hero, waarna de vakken meteen volgen. <b>· Levert in</b> de uitleg en de kop: van elk voordeel blijft één regel over en "Waarom onze leerlingen zo tevreden zijn?" verdwijnt.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Richting D · voorbeeld</div>
+        <div class="preview">
+<div class="bb vd">
+  <div class="bb-heroslice is-deep">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="vd-band">
+    <div class="vd-strip">
+      <article class="vd-item"><img class="bb-icon" src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="vd-item"><img class="bb-icon" src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="vd-item"><img class="bb-icon" src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="vd-item"><img class="bb-icon" src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+    <div class="vd-next">
+      <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+      <div class="vd-cards">
+        <article><img src="../public/img/wiskunde.webp" alt=""><h3>Wiskunde</h3></article><article><img src="../public/img/natuurkunde.webp" alt=""><h3>Natuurkunde</h3></article><article><img src="../public/img/scheikunde.webp" alt=""><h3>Scheikunde</h3></article>
+      </div>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> De vakken staan ruim 400px hoger. De link "Lees meer over ons" verdwijnt hier; de volledige uitleg van de vier voordelen staat dan alleen nog op Over ons.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>De strook leest als een verlengstuk van de hero en haalt een hele band uit de pagina. Op mobiel scheelt het ruim een scherm scrollen tot de vakken.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>De vier korte regels zijn nieuwe tekst. Er verdwijnen een h2 en zo'n negentig woorden tekst van de pagina, en dat is iets wat Google nu wel ziet.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>Je de homepagina korter wilt en de vakken het echte doel van het eerste scrollen zijn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h3>Hoe kies je een richting</h3>
+      <p class="decision-sub">Eén regel per richting. De band staat ook op de vakpagina's en de kennisbank; een keuze geldt daar ook, tenzij de homepagina een eigen versie krijgt.</p>
+      <div class="decision-grid">
+        <div class="decision-cell"><b>A · Cijfers voorop</b><span>Als je denkt dat bezoekers afhaken omdat de pagina te vaag blijft over tijd en geld.</span></div>
+        <div class="decision-cell"><b>B · Foto en lijst</b><span>Als de pagina persoonlijker moet voelen en je de lengte op de koop toe neemt.</span></div>
+        <div class="decision-cell"><b>C · Docenten uitgelicht</b><span>Als "universitaire bèta-studenten" het sterkste argument is en je dat direct na de hero wilt bewijzen.</span></div>
+        <div class="decision-cell"><b>D · Smalle strook</b><span>Als je de homepagina korter wilt en de vakken het echte doel van het eerste scrollen zijn.</span></div>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    document.querySelectorAll('.doc-switch button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        document.body.dataset.view = button.dataset.view;
+        document.querySelectorAll('.doc-switch button').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
