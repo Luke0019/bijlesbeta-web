@@ -99,7 +99,14 @@ export type Article = {
  *
  * The slug is the URL and the name is both the pill label and the page title.
  */
-export const kennisbankCategories = [
+export type KennisbankCategory = {
+  slug: string
+  name: string
+  /** Replaces the archive's standard intro and meta description. */
+  intro?: string
+}
+
+export const kennisbankCategories: readonly KennisbankCategory[] = [
   { slug: 'wiskunde', name: 'Wiskunde' },
   { slug: 'wiskunde-a', name: 'Wiskunde A' },
   { slug: 'natuurkunde', name: 'Natuurkunde' },
@@ -110,16 +117,14 @@ export const kennisbankCategories = [
   { slug: 'studietips', name: 'Studietips' },
   // For the parent, not the pupil: cost, choosing, when bijles makes sense.
   // Added in December 2026 (docs/SEO.md); the live site never had it.
-  { slug: 'voor-ouders', name: 'Voor ouders' },
-] as const
-
-/**
- * The byline of an article the company signs itself rather than one docent.
- * `useArticleJsonLd` points such an article at the organisation node.
- */
-export const ORGANISATION_AUTHOR = 'Bijles Bèta'
-
-export type KennisbankCategory = (typeof kennisbankCategories)[number]
+  // No docent wrote these and the name doesn't fit "Alle artikelen over …", so
+  // it brings its own line.
+  {
+    slug: 'voor-ouders',
+    name: 'Voor ouders',
+    intro: 'Alle artikelen voor ouders: wat bijles kost, wanneer het zinvol is en welke vergoedingen er zijn.',
+  },
+]
 
 export function findCategory(slug: string) {
   return kennisbankCategories.find((category) => category.slug === slug)

@@ -11,6 +11,14 @@ import { phone } from '~/data/phone'
 
 export const tagline = 'Maakt het antwoord logisch.'
 
+/**
+ * The byline of a kennisbank article the company signs itself rather than one
+ * docent. `useArticleJsonLd` points such an article at the organisation node.
+ * It lives here and not in `kennisbank.ts`: `useJsonLd` runs on every page,
+ * and importing it from there shipped every article body with every page.
+ */
+export const ORGANISATION_AUTHOR = 'Bijles Bèta'
+
 export const contact = {
   /** The number lives in `phone.ts`; edit it there, not here. */
   phone: phone.display,

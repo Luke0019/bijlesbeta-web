@@ -1,5 +1,4 @@
-import { ORGANISATION_AUTHOR } from '~/data/kennisbank'
-import { contact, socials } from '~/data/site'
+import { contact, ORGANISATION_AUTHOR, socials } from '~/data/site'
 
 /**
  * JSON-LD helpers.

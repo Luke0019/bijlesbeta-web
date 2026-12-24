@@ -1,5 +1,5 @@
 import type { Article, Run } from '~/data/kennisbank'
-import { looseLesson, pricingPlans } from '~/data/site'
+import { looseLesson, ORGANISATION_AUTHOR, pricingPlans } from '~/data/site'
 
 /**
  * The kennisbank's articles for parents — the `Voor ouders` category.
@@ -26,8 +26,6 @@ import { looseLesson, pricingPlans } from '~/data/site'
  * They are signed `Bijles Bèta` rather than one docent, since no docent wrote
  * them. Put a name on one only once that person has read it.
  */
-
-const AUTHOR = 'Bijles Bèta'
 
 const link = (text: string, href: string): Run => ({ text, link: href })
 const strong = (text: string): Run => ({ text, bold: true })
@@ -58,7 +56,7 @@ const drafts: Article[] = [
     tags: ['Voor ouders'],
     excerpt:
       'Bijles is zinvol als je kind de stof ondanks inzet niet begrijpt en dat langer duurt dan één toets. Zes signalen, en wat je eerst zelf kunt doen.',
-    author: AUTHOR,
+    author: ORGANISATION_AUTHOR,
     publishedAt: '2026-12-16',
     readingMinutes: 0,
     wordCount: 0,
@@ -144,7 +142,7 @@ const drafts: Article[] = [
     tags: ['Voor ouders'],
     excerpt:
       'Bijles is uitleg in één vak dat je kind niet begrijpt. Huiswerkbegeleiding helpt met plannen en aan het werk blijven. Zo kies je wat bij je kind past.',
-    author: AUTHOR,
+    author: ORGANISATION_AUTHOR,
     publishedAt: '2026-12-16',
     readingMinutes: 0,
     wordCount: 0,
@@ -235,7 +233,7 @@ const drafts: Article[] = [
     tags: ['Voor ouders'],
     excerpt:
       `Bijles kost bij Bijles Bèta €${lowestRate} tot €${highestRate} per uur met een pakket en €${looseLesson.price} voor een losse les. Zo vergelijk je prijzen eerlijk, en dit zijn de kosten die je vooraf wilt weten.`,
-    author: AUTHOR,
+    author: ORGANISATION_AUTHOR,
     publishedAt: '2026-12-16',
     readingMinutes: 0,
     wordCount: 0,
@@ -377,7 +375,7 @@ const drafts: Article[] = [
     tags: ['Voor ouders'],
     excerpt:
       'Bijles wordt zelden volledig vergoed. In Utrecht kan het met U-pas-tegoed en soms via Leergeld. In Groningen is er met een Stadjerspas gratis huiswerkbegeleiding. Wat er is, per stad.',
-    author: AUTHOR,
+    author: ORGANISATION_AUTHOR,
     publishedAt: '2026-12-16',
     readingMinutes: 0,
     wordCount: 0,
@@ -487,7 +485,7 @@ const drafts: Article[] = [
     tags: ['Voor ouders', 'Wiskunde'],
     excerpt:
       'Wiskunde A is toegepast, met statistiek en verbanden. Wiskunde B is abstracter, met algebra, differentiëren en goniometrie. Bij het profiel Natuur en Techniek is wiskunde B verplicht.',
-    author: AUTHOR,
+    author: ORGANISATION_AUTHOR,
     publishedAt: '2026-12-16',
     readingMinutes: 0,
     wordCount: 0,
