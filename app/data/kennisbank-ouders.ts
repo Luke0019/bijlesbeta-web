@@ -48,6 +48,9 @@ const smallestPlan = plansBySize[0]!
 /** The day the outside sources below were read; shown under the article that leans on them. */
 const SOURCES_READ = '16 december 2026'
 
+/** The day the prices of others in `wat-kost-bijles` were read. */
+const PRICES_READ = '24 december 2026'
+
 const drafts: Article[] = [
   {
     slug: 'heeft-mijn-kind-bijles-nodig',
@@ -59,8 +62,8 @@ const drafts: Article[] = [
     publishedAt: '2026-12-16',
     readingMinutes: 0,
     wordCount: 0,
-    coverImage: '/img/persoonlijk.webp',
-    coverAlt: 'Docent legt een leerling de stof uit aan tafel',
+    coverImage: '/img/bord.webp',
+    coverAlt: 'Docent werkt een opgave uit op het schoolbord',
     body: [
       {
         type: 'paragraph',
@@ -265,6 +268,43 @@ const drafts: Article[] = [
           ' en ',
           link('Zo werken pakketten', '/pakketten'),
           '.',
+        ],
+      },
+      { type: 'heading', text: 'Wat is een normaal uurtarief voor bijles?' },
+      {
+        type: 'paragraph',
+        text: [
+          'Een normaal uurtarief voor bijles op de middelbare school ligt tussen ongeveer €20 en €45. Bij een zelfstandige docent zit je meestal aan de onderkant, bij een bijlesbureau in het midden of erboven.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: [
+          `Dit vonden we op ${PRICES_READ} in openbare bronnen:`,
+        ],
+      },
+      {
+        type: 'list',
+        items: [
+          [strong('Zelfstandige docenten:'), ' het middelste tarief van de 990 docenten op De Bijlesgroep is €20 per uur. Om een docent te kunnen benaderen betaal je daar eenmalig vanaf €59. Bron: ', link('De Bijlesgroep, tarieven', 'https://debijlesgroep.nl/tarieven/'), '.'],
+          [strong('Bureaus en instituten:'), ' volgens brancheorganisatie LVSI rekenen de meeste professionele aanbieders €27,50 tot €45 per uur. Dat cijfer komt uit een artikel van februari 2024. Bron: ', link('Radar', 'https://radar.avrotros.nl/artikel/op-zoek-naar-een-bijlesdocent-waar-kun-je-op-letten-60211'), '.'],
+        ],
+      },
+      { type: 'heading', text: 'Wat kost bijles wiskunde per uur?' },
+      {
+        type: 'paragraph',
+        text: [
+          `Bijles wiskunde kost bij Bijles Bèta €${lowestRate} tot €${highestRate} per uur met een pakket, en €${looseLesson.price} per uur voor een losse les. Wiskunde A, wiskunde B en wiskunde in de onderbouw hebben bij ons hetzelfde tarief, op vmbo, havo en vwo.`,
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: [
+          `Ter vergelijking, ook gelezen op ${PRICES_READ}: Bijles Aan Huis vraagt voor bijles wiskunde €24 tot €54 per uur, afhankelijk van de ervaring van de docent en het aantal lessen (`,
+          link('bron', 'https://bijlesaanhuis.nl/bijles/wiskunde'),
+          '). Op De Bijlesgroep is het middelste tarief voor wiskunde €20 per uur, zonder de eenmalige kosten (',
+          link('bron', 'https://debijlesgroep.nl/tarieven/'),
+          ').',
         ],
       },
       { type: 'heading', text: 'Wat kost bijles per maand?' },
