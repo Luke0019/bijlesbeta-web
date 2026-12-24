@@ -1,0 +1,851 @@
+<!--
+  Homepagina, een nieuw blok onder de hero: vier ideeën
+  Bron:   app/pages/index.vue · app/data/site.ts · app/data/tutors.ts
+  Datum:  2026-12-14
+  Gemaakt uit design-explorations/_template.html (explore-design)
+-->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepagina, een nieuw blok onder de hero: vier ideeën</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Open Sans';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('../public/fonts/open-sans-latin.woff2') format('woff2');
+    }
+
+    :root {
+      --amber: #ffbb00;
+      --amber-hover: #f0b000;
+      --amber-text: #8a6100;
+      --amber-tint: #fff4cc;
+      --star: #fec700;
+      --ink: #1d1d1b;
+      --ink-copy: #333333;
+      --ink-soft: rgba(29, 29, 27, 0.72);
+      --ink-mute: rgba(29, 29, 27, 0.55);
+      --line: rgba(29, 29, 27, 0.1);
+      --line-soft: #eae6dd;
+      --paper: #ffffff;
+      --linen: #f8f6ec;
+      --bg: #f5f3e9;
+      --sand: #f5f1e5;
+      --success: #26cb7c;
+      --danger: #cb2626;
+      --shadow-panel: 0 4px 34px 0 rgba(0, 0, 0, 0.1);
+      --shadow-float: 0 4px 14px 0 rgba(0, 0, 0, 0.2);
+      --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink-copy);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 160px;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 40px;
+      margin-bottom: 72px;
+    }
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber-tint);
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .doc-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .doc-subtitle {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 760px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-meta > div { display: flex; gap: 6px; }
+    .doc-meta b { color: var(--ink-copy); font-weight: 600; }
+
+    .doc-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .doc-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .doc-switch button {
+      font: 700 13px/1 var(--font-display);
+      color: var(--ink-mute);
+      background: none;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .doc-switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+    .doc-switch button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    .variant { margin-bottom: 96px; }
+    .variant:last-of-type { margin-bottom: 0; }
+
+    .variant-head {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .variant-letter {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .variant-meta h2 {
+      font-family: var(--font-display);
+      margin: 2px 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .variant-tradeoff {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 820px;
+    }
+    .variant-tradeoff b { color: var(--ink); font-weight: 700; }
+
+    .preview-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+      margin: 0 auto;
+      transition: max-width 0.25s ease;
+    }
+    body[data-view='mobile'] .preview-frame { max-width: 390px; }
+    .preview-frame-bar {
+      background: var(--linen);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 700;
+    }
+    .preview {
+      container-type: inline-size;
+      container-name: preview;
+      min-height: 200px;
+    }
+
+    .variant-order {
+      margin: 20px 0 0;
+      padding: 14px 18px;
+      border: 1px dashed rgba(29, 29, 27, 0.25);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .variant-order b {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .variant-analysis {
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .analysis-block {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .analysis-block h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .analysis-block h4::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--success);
+    }
+    .analysis-block.is-risk h4::before { background: var(--danger); }
+    .analysis-block.is-pick h4::before { background: var(--amber); }
+    .analysis-block p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .decision {
+      margin-top: 112px;
+      padding: 40px 48px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 12px;
+    }
+    .decision h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 44px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+    .decision-sub {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .decision-cell b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .decision-cell span {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .page { padding: 40px 20px 80px; }
+      .doc-title { font-size: 32px; }
+      .variant-analysis { grid-template-columns: 1fr; }
+      .decision { padding: 28px 24px; }
+    }
+
+    .variant.is-reference .variant-letter { background: var(--paper); color: var(--ink); border: 1px solid var(--line); font-size: 15px; }
+
+    .bb { font-family: var(--font-body); color: #333; font-size: 15px; line-height: 28px; text-align: left; background: #fff; }
+    .bb h2, .bb h3, .bb p, .bb ul { margin: 0; padding: 0; }
+    .bb ul { list-style: none; }
+    .bb img { display: block; max-width: 100%; }
+    .bb i { font-style: normal; }
+    .bb button { font: inherit; color: inherit; cursor: pointer; }
+    .bb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap; border-radius: 4px; padding: 14px 20px; font: 700 15px/11px var(--font-display); background: var(--amber); color: var(--ink); }
+    .bb-btn svg { width: 15px; height: 14px; flex: none; }
+    .bb-btn-lg { padding: 20px 24px; }
+    .bb-note { font-size: 12px; line-height: 18px; color: var(--ink-mute); }
+    .bb-note b { color: #333; font-weight: 700; }
+    .bb-note.is-inverse { color: #a8a29a; }
+    .bb-note.is-inverse b { color: #fff; }
+    .bb-kicker { font: 700 18px/18px var(--font-display); color: var(--amber); margin-bottom: 10px !important; }
+    .bb-h2 { font: 700 28px/44px var(--font-display); letter-spacing: -0.025em; color: #333; text-wrap: balance; }
+    .bb-head { text-align: center; margin-bottom: 40px; }
+    .bb-link { font: 600 15px/24px var(--font-body); color: var(--ink); border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+    .bb-check { width: 16px; height: 16px; flex: none; color: var(--success); margin-top: 4px; }
+
+    .bb-heroslice { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); padding: 26px 28px 104px; }
+    .bb-heroslice > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 78%; }
+    .bb-heroslice::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(29, 29, 27, 0.88), rgba(29, 29, 27, 0.6) 52%, rgba(29, 29, 27, 0.1)); }
+    .bb-heroslice-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 1100px; margin: 0 auto; }
+    .bb-stripband { position: relative; z-index: 1; display: flow-root; padding: 0 28px; }
+    .bb-strip { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1180px; margin: 0 auto -56px; transform: translateY(-56px); background: #fff; border-radius: 12px; box-shadow: var(--shadow-float); padding: 24px 8px; }
+    .bb-stripitem { display: flex; align-items: center; gap: 16px; padding: 4px 20px; border-left: 1px solid var(--line); }
+    .bb-stripitem:first-child { border-left: 0; }
+    .bb-stripitem img { height: 38px; width: auto; flex: none; }
+    .bb-stripitem h3 { font: 700 16px/22px var(--font-display); letter-spacing: -0.01em; color: #333; }
+    .bb-stripitem p { font-size: 13px; line-height: 18px; color: var(--ink-mute); }
+
+    .bb-new { position: relative; padding: 64px 28px 0; }
+    .bb-newtag { position: absolute; top: 20px; right: 16px; padding: 3px 8px; border-radius: 4px; background: var(--ink); color: #fff; font: 700 10px/14px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+    .bb-peek { padding: 72px 28px 0; }
+    .bb-peekcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto; max-height: 120px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); }
+    .bb-peekcards article { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .bb-peekcards img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+    @container preview (max-width: 760px) {
+      .bb-heroslice { padding: 20px 16px 84px; }
+      .bb-heroslice::before { background: rgba(29, 29, 27, 0.72); }
+      .bb-stripband { padding: 0 16px; }
+      .bb-strip { grid-template-columns: repeat(2, 1fr); padding: 6px 4px; }
+      .bb-stripitem { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 12px; }
+      .bb-stripitem:nth-child(odd) { border-left: 0; }
+      .bb-stripitem:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .bb-stripitem img { height: 30px; }
+      .bb-stripitem h3 { font-size: 15px; line-height: 20px; }
+      .bb-stripitem p { font-size: 12px; line-height: 17px; }
+      .bb-head { margin-bottom: 28px; }
+      .bb-new { padding: 48px 16px 0; }
+      .bb-newtag { top: 14px; }
+      .bb-peek { padding: 48px 16px 0; }
+      .bb-peekcards { grid-template-columns: minmax(0, 1fr); max-height: 110px; }
+    }
+
+    .na-pill { display: none; }
+    .na-steps { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 1180px; margin: 0 auto; }
+    .na-span { grid-row: 1; grid-column: 1 / span 3; margin: 0 16.666% 16px; height: 22px; border: 1.5px solid var(--amber); border-bottom: 0; border-radius: 8px 8px 0 0; display: flex; justify-content: center; }
+    .na-span span { transform: translateY(-50%); align-self: flex-start; padding: 0 12px; background: #fff; font: 700 13px/18px var(--font-display); color: var(--ink); white-space: nowrap; }
+    .na-step { grid-row: 2; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 14px; text-align: center; }
+    .na-step::before { content: ''; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--line); }
+    .na-step:last-child::before { display: none; }
+    .na-step > i { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: var(--ink); font: 700 15px/1 var(--font-display); box-shadow: 0 0 0 6px #fff; }
+    .na-step > img { height: 52px; width: auto; margin-top: 6px; }
+    .na-step h3 { font: 700 17px/24px var(--font-display); letter-spacing: -0.01em; color: #333; margin-bottom: 4px; }
+    .na-step p { font-size: 13px; line-height: 20px; color: var(--ink-mute); }
+    .na-foot { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 40px; }
+
+    @container preview (max-width: 760px) {
+      .na-pill { display: flex; justify-content: center; margin-bottom: 24px !important; }
+      .na-pill span { padding: 5px 12px; border: 1.5px solid var(--amber); border-radius: 4px; font: 700 13px/18px var(--font-display); color: var(--ink); text-align: center; }
+      .na-span { display: none; }
+      .na-steps { grid-template-columns: minmax(0, 1fr); }
+      .na-step { grid-row: auto; flex-direction: row; align-items: flex-start; gap: 14px; padding: 0 0 22px; text-align: left; }
+      .na-step::before { top: 15px; left: 15px; width: 2px; height: 100%; }
+      .na-step > i { flex: none; }
+      .na-step > img { display: none; }
+      .na-step h3 { margin-top: 4px; }
+      .na-step:last-child { padding-bottom: 0; }
+      .na-foot { flex-direction: column; gap: 16px; margin-top: 28px; }
+    }
+
+    .nb-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 36px; background: var(--linen); border: 1px solid var(--line); border-radius: 12px; }
+    .nb-ask .bb-h2 { margin-bottom: 18px; }
+    .nb-label { font: 700 12px/16px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); margin: 16px 0 8px !important; }
+    .nb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nb-chips button { padding: 11px 18px; border: 1px solid rgba(29, 29, 27, 0.2); border-radius: 4px; background: #fff; font: 700 15px/20px var(--font-display); color: var(--ink); }
+    .nb-chips button.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .nb-result { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; background: #fff; border-radius: 8px; box-shadow: var(--shadow-panel); }
+    .nb-count { display: flex; align-items: center; gap: 14px; }
+    .nb-count b { font: 700 44px/44px var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+    .nb-count > span { font: 700 17px/22px var(--font-display); color: #333; }
+    .nb-result ul { display: flex; flex-direction: column; gap: 6px; }
+    .nb-result li { display: flex; gap: 10px; font-size: 14px; line-height: 24px; color: #333; }
+    .nb-result .bb-btn { align-self: stretch; }
+    .nb-result .bb-note { margin-top: -6px !important; }
+
+    @container preview (max-width: 760px) {
+      .nb-panel { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
+      .nb-chips button { padding: 10px 14px; }
+      .nb-result { padding: 20px; }
+      .nb-count b { font-size: 36px; line-height: 36px; }
+    }
+
+    .nc-table { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1026px; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .nc-plan { display: flex; flex-direction: column; gap: 18px; padding: 24px; border-left: 1px solid var(--line); }
+    .nc-plan:first-child { border-left: 0; }
+    .nc-plan.is-featured { background: var(--bg); }
+    .nc-plan h3 { font: 700 19px/26px var(--font-display); letter-spacing: -0.02em; color: #333; }
+    .nc-hours { font-size: 13px; line-height: 20px; color: var(--ink-mute); }
+    .nc-right { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .nc-price { display: flex; align-items: baseline; gap: 8px; }
+    .nc-price b { font: 700 36px/40px var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+    .nc-price span { font-size: 14px; line-height: 20px; color: var(--ink-mute); }
+    .nc-save { padding: 3px 10px; border-radius: 4px; background: rgba(0, 182, 122, 0.1); font: 700 12px/18px var(--font-display); color: #00b67a; }
+    .nc-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1026px; margin: 20px auto 0; }
+    .nc-foot ul { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+    .nc-foot li { display: flex; gap: 8px; font-size: 14px; line-height: 24px; color: #333; }
+    .nc-foot .bb-link { flex: none; }
+
+    @container preview (max-width: 760px) {
+      .nc-table { grid-template-columns: minmax(0, 1fr); }
+      .nc-plan { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-left: 0; border-top: 1px solid var(--line); }
+      .nc-plan:first-child { border-top: 0; }
+      .nc-plan h3 { font-size: 17px; line-height: 24px; }
+      .nc-right { align-items: flex-end; gap: 6px; }
+      .nc-price b { font-size: 28px; line-height: 32px; }
+      .nc-save { font-size: 11px; text-align: right; }
+      .nc-foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nc-foot ul { flex-direction: column; }
+    }
+
+    .nd-panel { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); max-width: 1100px; margin: 0 auto; background: var(--sand); border-radius: 8px; overflow: hidden; }
+    .nd-quote { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 44px; }
+    .nd-stars { display: flex; gap: 3px; color: var(--star); }
+    .nd-stars svg { width: 22px; height: 22px; }
+    .nd-stars.is-small svg { width: 15px; height: 15px; }
+    .nd-title { font: 700 28px/44px var(--font-display); letter-spacing: -0.025em; color: #333; margin: 10px 0 8px !important; }
+    .nd-body { font-size: 16px; line-height: 28px; color: #333; }
+    .nd-author { display: flex; flex-direction: column; margin-top: 18px !important; }
+    .nd-author b { font: 700 15px/22px var(--font-display); color: #222; }
+    .nd-author span { font-size: 13px; line-height: 18px; color: var(--ink-mute); }
+    .nd-side { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 36px; border-left: 1px solid var(--line); }
+    .nd-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink-mute); }
+    .nd-rating b { font: 700 14px/20px var(--font-display); color: #333; }
+    .nd-side article { align-self: stretch; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .nd-side h3 { font: 700 17px/26px var(--font-display); letter-spacing: -0.01em; color: #333; }
+    .nd-side .nd-author { margin-top: 8px !important; }
+    .nd-side .bb-link { margin-top: auto; }
+    .nd-side article:last-of-type { margin-bottom: 24px; }
+
+    @container preview (max-width: 760px) {
+      .nd-panel { grid-template-columns: minmax(0, 1fr); }
+      .nd-quote { padding: 24px 20px; }
+      .nd-title { font-size: 24px; line-height: 34px; }
+      .nd-body { font-size: 15px; line-height: 26px; }
+      .nd-side { padding: 20px; border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body data-view="desktop">
+  <main class="page">
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">Ontwerpverkenning</div>
+      <h1 class="doc-title">Homepagina, een nieuw blok onder de hero: vier ideeën</h1>
+      <p class="doc-subtitle">Vier blokken die de homepagina nu niet heeft. Elk voorbeeld toont de onderrand van de hero, de strook met voordelen, het nieuwe blok en het begin van de vakkenband, zodat je ziet waar het komt te staan.</p>
+      <div class="doc-meta">
+        <div><b>Bron</b> app/pages/index.vue · site.ts · tutors.ts</div>
+        <div><b>Gemaakt</b> 2026-12-14</div>
+        <div><b>Richtingen</b> 4</div>
+      </div>
+      <div class="doc-tools">
+        <span>Bekijk als</span>
+        <div class="doc-switch" role="group" aria-label="Weergave">
+          <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-view="mobile" aria-pressed="false">Mobiel</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="variant is-reference">
+      <div class="variant-head">
+        <div class="variant-letter">Nu</div>
+        <div class="variant-meta">
+          <h2>Zo is het nu</h2>
+          <p class="variant-tradeoff">Ter vergelijking: onder de hero hangt de strook met vier voordelen, daarna volgen meteen de vakken. Elk nieuw blok komt daartussen.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Huidige homepagina</div>
+        <div class="preview">
+<div class="bb">
+  <div class="bb-heroslice">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="bb-stripband">
+    <div class="bb-strip">
+      <article class="bb-stripitem"><img src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+  </section>
+  
+  <section class="bb-peek">
+    <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+    <div class="bb-peekcards">
+      <article><img src="../public/img/wiskunde.webp" alt=""></article><article><img src="../public/img/natuurkunde.webp" alt=""></article><article><img src="../public/img/scheikunde.webp" alt=""></article>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">A</div>
+        <div class="variant-meta">
+          <h2>Stappenplan</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> duidelijkheid over wat er gebeurt na de knop: vijf stappen, met de vijf dagen tot de proefles erin. <b>· Levert in</b> lengte: een volle band erbij vóór de vakken, en een herhaling van de pagina "Zo werkt het".
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Blok A · voorbeeld</div>
+        <div class="preview">
+<div class="bb">
+  <div class="bb-heroslice">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="bb-stripband">
+    <div class="bb-strip">
+      <article class="bb-stripitem"><img src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+  </section>
+  <section class="bb-new na"><span class="bb-newtag">Nieuw blok</span>
+    <div class="bb-head"><p class="bb-kicker">Zo werkt het</p><h2 class="bb-h2">Van aanmelding tot betere cijfers!</h2></div>
+    <p class="na-pill"><span>Gemiddeld vijf dagen van aanmelding tot proefles</span></p>
+    <div class="na-steps">
+      <div class="na-span"><span>Gemiddeld vijf dagen</span></div>
+      <article class="na-step"><i>1</i><img src="../public/img/stappen/stap-1-aanmelden.svg" alt=""><div><h3>Aanmelden</h3><p>Meld je aan via ons handige aanmeldformulier.</p></div></article><article class="na-step"><i>2</i><img src="../public/img/stappen/stap-2-match.svg" alt=""><div><h3>Match</h3><p>We gaan direct op zoek naar een docent die goed bij jou past.</p></div></article><article class="na-step"><i>3</i><img src="../public/img/stappen/stap-3-proefles.svg" alt=""><div><h3>Proefles</h3><p>Leer elkaar kennen en maak een plan voor de komende bijlessen.</p></div></article><article class="na-step"><i>4</i><img src="../public/img/stappen/stap-4-pakket.svg" alt=""><div><h3>Pakket kiezen</h3><p>Na de proefles kies je een pakket met een vast aantal uren per vier lesweken.</p></div></article><article class="na-step"><i>5</i><img src="../public/img/stappen/stap-4-bijles.svg" alt=""><div><h3>Bijles</h3><p>Met jouw bijlesdocent krijg je stap voor stap grip op die lastige bètavakken.</p></div></article>
+    </div>
+    <div class="na-foot"><span class="bb-btn bb-btn-lg">Meld je hier aan <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span><span class="bb-link">Lees hoe het werkt</span></div></section>
+  <section class="bb-peek">
+    <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+    <div class="bb-peekcards">
+      <article><img src="../public/img/wiskunde.webp" alt=""></article><article><img src="../public/img/natuurkunde.webp" alt=""></article><article><img src="../public/img/scheikunde.webp" alt=""></article>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> "Snel een docent" in de strook erboven zegt hetzelfde als het label boven stap 1 tot 3; één van de twee kan dan iets anders vertellen.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>De homepagina vertelt nu nergens hoe het verder gaat na aanmelden; het menu-item "Zo werkt het" is de enige weg. De teksten en tekeningen bestaan al.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>Stap 4 heeft op "Zo werkt het" drie zinnen en hier één. De tekening bij stap 4 is nog een tijdelijke. Vijf stappen kunnen als veel werk lezen.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>Bezoekers twijfelen omdat ze niet weten waar ze aan beginnen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">B</div>
+        <div class="variant-meta">
+          <h2>Keuzehulp</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> actie: de bezoeker kiest vak en niveau en ziet meteen hoeveel docenten dat vak geven. De knoppen in het voorbeeld werken. <b>· Levert in</b> bouwwerk: het is het enige blok met gedrag, en de keuze moet mee naar het aanmeldformulier om iets waard te zijn.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Blok B · voorbeeld</div>
+        <div class="preview">
+<div class="bb">
+  <div class="bb-heroslice">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="bb-stripband">
+    <div class="bb-strip">
+      <article class="bb-stripitem"><img src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+  </section>
+  <section class="bb-new nb"><span class="bb-newtag">Nieuw blok</span>
+    <div class="nb-panel" data-kh>
+      <div class="nb-ask">
+        <p class="bb-kicker">Vind je docent</p>
+        <h2 class="bb-h2">Waar loop je op vast?</h2>
+        <p class="nb-label">Vak</p>
+        <div class="nb-chips">
+          <button type="button" data-kh-vak="wiskunde" data-n="19">Wiskunde</button>
+          <button type="button" data-kh-vak="natuurkunde" data-n="27">Natuurkunde</button>
+          <button type="button" data-kh-vak="scheikunde" data-n="24" class="is-on">Scheikunde</button>
+        </div>
+        <p class="nb-label">Niveau</p>
+        <div class="nb-chips">
+          <button type="button" data-kh-niveau="vmbo">vmbo</button>
+          <button type="button" data-kh-niveau="havo" class="is-on">havo</button>
+          <button type="button" data-kh-niveau="vwo">vwo</button>
+        </div>
+      </div>
+      <div class="nb-result">
+        <p class="nb-count"><b data-kh-n>24</b><span>docenten geven <span data-kh-vaknaam>scheikunde</span></span></p>
+        <ul>
+          <li><svg class="bb-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8"/></svg><span>Altijd een persoonlijke match met de juiste docent</span></li>
+          <li><svg class="bb-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8"/></svg><span>Gemiddeld vijf dagen tot je proefles</span></li>
+        </ul>
+        <span class="bb-btn bb-btn-lg"><span>Gratis proefles <span data-kh-vaknaam>scheikunde</span></span> <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+        <p class="bb-note"><b>100% gratis</b>, je zit nergens aan vast</p>
+      </div>
+    </div></section>
+  <section class="bb-peek">
+    <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+    <div class="bb-peekcards">
+      <article><img src="../public/img/wiskunde.webp" alt=""></article><article><img src="../public/img/natuurkunde.webp" alt=""></article><article><img src="../public/img/scheikunde.webp" alt=""></article>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> De vakkenband eronder biedt dezelfde drie vakken nog eens aan; die kan naar de vakpagina's blijven wijzen terwijl dit blok naar aanmelden wijst.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>Een keuze maken is een kleinere stap dan een formulier openen. Het aantal docenten per vak komt uit de docentenlijst en maakt de belofte uit de hero concreet.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>Het niveau verandert niets aan het getal: de docentenlijst kent geen niveau. Het aanmeldformulier neemt nu geen vak of niveau over; dat moet erbij gebouwd worden, anders is het een knop met een omweg.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>Je meer aanmeldingen wilt en bereid bent er iets voor te bouwen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">C</div>
+        <div class="variant-meta">
+          <h2>Prijs in het kort</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> openheid vooraf: de drie uurtarieven staan direct onder de hero. <b>· Levert in</b> volgorde: de prijs komt vóór het verhaal, de docenten en de reviews.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Blok C · voorbeeld</div>
+        <div class="preview">
+<div class="bb">
+  <div class="bb-heroslice">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="bb-stripband">
+    <div class="bb-strip">
+      <article class="bb-stripitem"><img src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+  </section>
+  <section class="bb-new nc"><span class="bb-newtag">Nieuw blok</span>
+    <div class="bb-head"><p class="bb-kicker">Tarieven en pakketten</p><h2 class="bb-h2">Eerlijk geprijsd</h2></div>
+    <div class="nc-table">
+      <article class="nc-plan"><div><h3>Basis</h3><p class="nc-hours">Vanaf 4 uur per periode</p></div><div class="nc-right"><p class="nc-price"><b>€30</b><span>per uur</span></p><p class="nc-save">€6 korting t.o.v. losse lessen</p></div></article><article class="nc-plan is-featured"><div><h3>Standaard</h3><p class="nc-hours">Vanaf 8 uur per periode</p></div><div class="nc-right"><p class="nc-price"><b>€27</b><span>per uur</span></p><p class="nc-save">€9 korting t.o.v. losse lessen</p></div></article><article class="nc-plan"><div><h3>Uitgebreid</h3><p class="nc-hours">Vanaf 12 uur per periode</p></div><div class="nc-right"><p class="nc-price"><b>€25</b><span>per uur</span></p><p class="nc-save">€11 korting t.o.v. losse lessen</p></div></article>
+    </div>
+    <div class="nc-foot">
+      <ul>
+        <li><svg class="bb-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8"/></svg><span>Gratis proefles</span></li>
+        <li><svg class="bb-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8"/></svg><span>Geen inschrijf- of bemiddelingskosten</span></li>
+        <li><svg class="bb-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8"/></svg><span>Losse lessen €36 per uur</span></li>
+      </ul>
+      <span class="bb-link">Bekijk alle tarieven</span>
+    </div></section>
+  <section class="bb-peek">
+    <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+    <div class="bb-peekcards">
+      <article><img src="../public/img/wiskunde.webp" alt=""></article><article><img src="../public/img/natuurkunde.webp" alt=""></article><article><img src="../public/img/scheikunde.webp" alt=""></article>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> "Een eerlijke prijs" in de strook erboven krijgt hiermee een getal; in de banden van de homepagina zelf staat nu geen tarief.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>Wat het kost wil elke ouder weten, en nu moet die ervoor naar het menu. "Gratis proefles" en "geen inschrijfkosten" staan er direct naast.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>€25 tot €30 per uur zonder uitleg kan afschrikken; op de pagina Tarieven staat er context omheen. Het uurtarief hoort bij een pakket met een minimum aantal uren, en dat moet leesbaar blijven.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>Je merkt dat bezoekers eerst de prijs zoeken en je daar open over wilt zijn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">D</div>
+        <div class="variant-meta">
+          <h2>Ouder aan het woord</h2>
+          <p class="variant-tradeoff">
+            <b>Kiest voor</b> vertrouwen: één echte review groot, van een ouder, met het resultaat in de kop en twee korte ernaast. <b>· Levert in</b> nieuwswaarde: de reviews staan verderop al in een carrousel.
+          </p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Blok D · voorbeeld</div>
+        <div class="preview">
+<div class="bb">
+  <div class="bb-heroslice">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="bb-stripband">
+    <div class="bb-strip">
+      <article class="bb-stripitem"><img src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="bb-stripitem"><img src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+  </section>
+  <section class="bb-new nd"><span class="bb-newtag">Nieuw blok</span>
+    <div class="nd-panel">
+      <div class="nd-quote">
+        <p class="nd-stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg></p>
+        <h2 class="nd-title">Haar cijfers zijn gestegen.</h2>
+        <p class="nd-body">Onze dochter krijgt 1x per week bijles wiskunde van een docent van Bijles Beta. Wij zijn zeer tevreden. Hij legt goed uit, op een manier die onze dochter begrijpt. Haar cijfers zijn gestegen. Ook is de docent altijd op tijd en communiceert goed. Wij raden Bijles Beta zeker aan.</p>
+        <p class="nd-author"><b>Roel Steunenberg</b><span>Ouder van een middelbare scholier</span></p>
+      </div>
+      <div class="nd-side">
+        <p class="nd-rating"><b>Uitstekend</b><span class="nd-stars is-small"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.500 7.7l5.9-.8z"/></svg></span><span>25+ Reviews</span></p>
+        <article><h3>Hij is deskundig en kan goed uitleggen.</h3><p class="nd-author"><b>Juul de Lange</b><span>Middelbare scholier</span></p></article>
+        <article><h3>Roderick heeft mij supergoed geholpen</h3><p class="nd-author"><b>Janka Klein Entink</b><span>Pre-master student</span></p></article>
+        <span class="bb-link">Lees alle reviews</span>
+      </div>
+    </div></section>
+  <section class="bb-peek">
+    <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+    <div class="bb-peekcards">
+      <article><img src="../public/img/wiskunde.webp" alt=""></article><article><img src="../public/img/natuurkunde.webp" alt=""></article><article><img src="../public/img/scheikunde.webp" alt=""></article>
+    </div>
+  </section>
+</div>
+        </div>
+      </div>
+      <p class="variant-order"><b>Gevolg voor de rest</b> De carrousel verderop toont dezelfde reviews nog eens; die moeten er daar dan uit, of dit blok moet wisselen.</p>
+      <div class="variant-analysis">
+        <div class="analysis-block">
+          <h4>Wat werkt</h4>
+          <p>"Haar cijfers zijn gestegen" is het resultaat waar een ouder voor komt, in de woorden van een andere ouder. De hero belooft, dit bewijst.</p>
+        </div>
+        <div class="analysis-block is-risk">
+          <h4>Risico</h4>
+          <p>Er staan vijf reviews in de data, waarvan twee van een ouder; veel keus is er niet. Het is een blok met alleen tekst: er is geen foto die bij een review hoort, en een sfeerfoto ernaast zou doen alsof.</p>
+        </div>
+        <div class="analysis-block is-pick">
+          <h4>Kies dit als</h4>
+          <p>Vooral ouders beslissen en je het bewijs hoger op de pagina wilt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h3>Hoe kies je een blok</h3>
+      <p class="decision-sub">De blokken sluiten elkaar niet uit, maar tussen de hero en de vakken is plek voor één. De andere kunnen lager op de pagina.</p>
+      <div class="decision-grid">
+        <div class="decision-cell"><b>A · Stappenplan</b><span>Als bezoekers twijfelen omdat ze niet weten waar ze aan beginnen.</span></div>
+        <div class="decision-cell"><b>B · Keuzehulp</b><span>Als je meer aanmeldingen wilt en bereid bent er iets voor te bouwen.</span></div>
+        <div class="decision-cell"><b>C · Prijs in het kort</b><span>Als je merkt dat bezoekers eerst de prijs zoeken en je daar open over wilt zijn.</span></div>
+        <div class="decision-cell"><b>D · Ouder aan het woord</b><span>Als vooral ouders beslissen en je het bewijs hoger op de pagina wilt.</span></div>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    document.querySelectorAll('.doc-switch button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        document.body.dataset.view = button.dataset.view;
+        document.querySelectorAll('.doc-switch button').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-kh]').forEach(function (panel) {
+      panel.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (!button) return;
+        button.parentElement.querySelectorAll('button').forEach(function (other) {
+          other.classList.toggle('is-on', other === button);
+        });
+        if (button.dataset.khVak) {
+          panel.querySelector('[data-kh-n]').textContent = button.dataset.n;
+          panel.querySelectorAll('[data-kh-vaknaam]').forEach(function (el) {
+            el.textContent = button.dataset.khVak;
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!--
+  Referentie: homepagina, band na de hero, richting D (Smalle strook)
+  Uit:    design-explorations/homepage-na-hero.html
+  Datum:  2026-12-14
+-->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referentie D · Smalle strook</title>
+  <style>
+
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Open Sans';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('../public/fonts/open-sans-latin.woff2') format('woff2');
+    }
+
+    :root {
+      --amber: #ffbb00;
+      --amber-hover: #f0b000;
+      --amber-text: #8a6100;
+      --amber-tint: #fff4cc;
+      --star: #fec700;
+      --ink: #1d1d1b;
+      --ink-copy: #333333;
+      --ink-soft: rgba(29, 29, 27, 0.72);
+      --ink-mute: rgba(29, 29, 27, 0.55);
+      --line: rgba(29, 29, 27, 0.1);
+      --line-soft: #eae6dd;
+      --paper: #ffffff;
+      --linen: #f8f6ec;
+      --bg: #f5f3e9;
+      --sand: #f5f1e5;
+      --success: #26cb7c;
+      --danger: #cb2626;
+      --shadow-panel: 0 4px 34px 0 rgba(0, 0, 0, 0.1);
+      --shadow-float: 0 4px 14px 0 rgba(0, 0, 0, 0.2);
+      --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+        * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: #fff; color: var(--ink-copy); -webkit-font-smoothing: antialiased; }
+    .preview { container-type: inline-size; container-name: preview; }
+
+    .bb { font-family: var(--font-body); color: #333; font-size: 15px; line-height: 28px; text-align: left; }
+    .bb h2, .bb h3, .bb p, .bb ul { margin: 0; padding: 0; }
+    .bb ul { list-style: none; }
+    .bb img { display: block; max-width: 100%; }
+    .bb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap; border-radius: 4px; padding: 14px 20px; font: 700 15px/11px var(--font-display); background: var(--amber); color: var(--ink); }
+    .bb-btn svg { width: 15px; height: 14px; flex: none; }
+    .bb-btn-lg { padding: 20px 24px; }
+    .bb-note { font-size: 12px; line-height: 18px; color: var(--ink-mute); }
+    .bb-note b { color: #333; font-weight: 700; }
+    .bb-note.is-inverse { color: #a8a29a; }
+    .bb-note.is-inverse b { color: #fff; }
+    .bb-kicker { font: 700 18px/18px var(--font-display); color: var(--amber); margin-bottom: 10px !important; }
+    .bb-h2 { font: 700 28px/44px var(--font-display); letter-spacing: -0.025em; color: #333; text-wrap: balance; }
+    .bb-head { text-align: center; margin-bottom: 40px; }
+    .bb-head.is-left { text-align: left; margin-bottom: 20px; }
+    .bb-icon { height: 46px; width: auto; align-self: flex-start; }
+    .bb-more { text-align: center; margin-top: 40px !important; font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink); }
+    .bb-more.is-left { text-align: left; }
+    .bb-more span { border-bottom: 1.5px solid var(--ink); padding-bottom: 3px; }
+    .bb-heroslice { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); padding: 26px 28px 44px; }
+    .bb-heroslice > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 78%; }
+    .bb-heroslice::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(29, 29, 27, 0.88), rgba(29, 29, 27, 0.6) 52%, rgba(29, 29, 27, 0.1)); }
+    .bb-heroslice-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 1100px; margin: 0 auto; }
+    .bb-heroslice.is-deep { padding-bottom: 104px; }
+
+    @container preview (max-width: 760px) {
+      .bb-heroslice { padding: 20px 16px 32px; }
+      .bb-heroslice::before { background: rgba(29, 29, 27, 0.72); }
+      .bb-heroslice.is-deep { padding-bottom: 84px; }
+      .bb-head { margin-bottom: 28px; }
+      .bb-h2 { font-size: 26px; line-height: 38px; }
+      .bb-more { margin-top: 28px !important; }
+    }
+
+    .vd-band { background: #fff; padding: 0 28px; }
+    .vd-strip { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1180px; margin: 0 auto; transform: translateY(-56px); margin-bottom: -56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-float); padding: 24px 8px; }
+    .vd-item { display: flex; align-items: center; gap: 16px; padding: 4px 20px; border-left: 1px solid var(--line); }
+    .vd-item:first-child { border-left: 0; }
+    .vd-item .bb-icon { height: 38px; align-self: center; flex: none; }
+    .vd-item h3 { font: 700 16px/22px var(--font-display); letter-spacing: -0.01em; color: #333; }
+    .vd-item p { font-size: 13px; line-height: 18px; color: var(--ink-mute); }
+    .vd-next { max-width: 1180px; margin: 0 auto; padding-top: 56px; }
+    .vd-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-height: 250px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .vd-cards article { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .vd-cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .vd-cards h3 { font: 700 19px/20px var(--font-display); letter-spacing: -0.02em; color: #333; text-align: center; padding: 24px 0 40px; }
+
+    @container preview (max-width: 760px) {
+      .vd-band { padding: 0 16px; }
+      .vd-strip { grid-template-columns: repeat(2, 1fr); padding: 6px 4px; }
+      .vd-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 12px; }
+      .vd-item:nth-child(odd) { border-left: 0; }
+      .vd-item:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .vd-item .bb-icon { height: 30px; align-self: flex-start; }
+      .vd-item h3 { font-size: 15px; line-height: 20px; }
+      .vd-item p { font-size: 12px; line-height: 17px; }
+      .vd-next { padding-top: 40px; }
+      .vd-cards { grid-template-columns: minmax(0, 1fr); max-height: 210px; }
+    }
+    </style>
+</head>
+<body>
+  <div class="preview">
+<div class="bb vd">
+  <div class="bb-heroslice is-deep">
+    <img src="../public/img/home-hero.jpg" alt="">
+    <div class="bb-heroslice-inner">
+      <span class="bb-btn bb-btn-lg">Gratis proefles <svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"/></svg></span>
+      <p class="bb-note is-inverse"><b>100% gratis</b>, je zit nergens aan vast</p>
+    </div>
+  </div>
+  <section class="vd-band">
+    <div class="vd-strip">
+      <article class="vd-item"><img class="bb-icon" src="../public/img/feature-board.svg" alt=""><div><h3>De beste docenten</h3><p>Geselecteerde bèta-studenten</p></div></article><article class="vd-item"><img class="bb-icon" src="../public/img/feature-team.svg" alt=""><div><h3>Een hecht team</h3><p>Persoonlijk contact, korte lijntjes</p></div></article><article class="vd-item"><img class="bb-icon" src="../public/img/feature-clock.svg" alt=""><div><h3>Snel een docent</h3><p>Gemiddeld vijf dagen tot je proefles</p></div></article><article class="vd-item"><img class="bb-icon" src="../public/img/feature-coins.svg" alt=""><div><h3>Een eerlijke prijs</h3><p>Gerund door studenten</p></div></article>
+    </div>
+    <div class="vd-next">
+      <div class="bb-head"><p class="bb-kicker">Specialisten in Bèta</p><h2 class="bb-h2">Onze vakken op een rijtje</h2></div>
+      <div class="vd-cards">
+        <article><img src="../public/img/wiskunde.webp" alt=""><h3>Wiskunde</h3></article><article><img src="../public/img/natuurkunde.webp" alt=""><h3>Natuurkunde</h3></article><article><img src="../public/img/scheikunde.webp" alt=""><h3>Scheikunde</h3></article>
+      </div>
+    </div>
+  </section>
+</div>
+  </div>
+</body>
+</html>
