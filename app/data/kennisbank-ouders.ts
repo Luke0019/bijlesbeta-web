@@ -122,7 +122,7 @@ const drafts: Article[] = [
       {
         type: 'paragraph',
         text: [
-          'Twijfel je nog? Bij Bijles Bèta is de eerste les een gratis proefles. Je kind maakt kennis met de docent en samen maken ze een plan. Je zit daarna nergens aan vast. We geven bijles in wiskunde, natuurkunde en scheikunde, bij jou thuis in ',
+          'Twijfel je nog? Bij Bijles Bèta is de eerste les een gratis proefles. Je kind maakt kennis met de docent en samen maken ze een plan. Je zit daarna nergens aan vast. We geven bijles in wiskunde, natuurkunde en scheikunde, thuis of op een openbare plek zoals de bibliotheek, in ',
           link('Groningen', '/bijles-aan-huis-groningen'),
           ' en ',
           link('Utrecht', '/bijles-aan-huis-utrecht'),
@@ -213,7 +213,7 @@ const drafts: Article[] = [
       {
         type: 'paragraph',
         text: [
-          'Bijles Bèta geeft bijles in wiskunde, natuurkunde en scheikunde. De docenten zijn universitaire bèta-studenten en komen bij je thuis, in ',
+          'Bijles Bèta geeft bijles in wiskunde, natuurkunde en scheikunde. De docenten zijn universitaire bèta-studenten. Ze komen bij je thuis of spreken af op een openbare plek, zoals de bibliotheek, in ',
           link('Groningen', '/bijles-aan-huis-groningen'),
           ' en ',
           link('Utrecht', '/bijles-aan-huis-utrecht'),

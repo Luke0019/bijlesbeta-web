@@ -159,6 +159,7 @@ useSeo({
                 <dd>{{ item.body }}</dd>
               </div>
             </dl>
+            <p v-if="landing.levels.note" class="mt-4 text-[13px] leading-[1.7] text-ink-600">{{ landing.levels.note }}</p>
           </div>
 
           <div class="mt-[26px] flex flex-wrap gap-x-[26px] gap-y-3.5 text-[15px] font-semibold">
