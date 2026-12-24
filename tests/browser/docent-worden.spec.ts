@@ -101,3 +101,27 @@ test('applying does not depend on the kennismaking times', async ({ page, api })
   await send(page)
   await expect(page).toHaveURL(THANKS)
 })
+
+test('a CV dropped on the drop zone is attached', async ({ page }) => {
+  await open(page, '/docent-worden/')
+  await overJou(page)
+
+  const dropped = await page.evaluateHandle(({ name, type }) => {
+    const transfer = new DataTransfer()
+    transfer.items.add(new File(['%PDF-1.4'], name, { type }))
+    return transfer
+  }, { name: cv.name, type: cv.mimeType })
+
+  const zone = page.getByText('Sleep bestanden hierheen of')
+  // A browser only drops where the page says it may, and otherwise opens the
+  // file itself — which throws away everything typed so far.
+  const allowed = await zone.evaluate((element, transfer) =>
+    !element.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer })), dropped)
+  expect(allowed).toBe(true)
+
+  await zone.dispatchEvent('drop', { dataTransfer: dropped })
+  await expect(page.getByText(cv.name)).toBeVisible()
+  await send(page)
+  // The motivation is the only thing still missing.
+  await expect(page.getByText('Voeg je CV toe')).toBeHidden()
+})
