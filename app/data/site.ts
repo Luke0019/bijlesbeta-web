@@ -776,6 +776,8 @@ export const werkenBij = {
     },
   ],
   perksLink: { label: 'Lees meer over onze docenten', to: '/over-ons/onze-docenten' },
+  /** The way to the Utrecht page, in the column beside the form. */
+  utrecht: { text: 'Studeer je in Utrecht? Lees meer over', label: 'bijles geven in Utrecht', to: '/bijles-geven-utrecht' },
   requirementsIntro: {
     /* bijlesbeta.nl writes "Benodigheden"; that's a typo and isn't copied. */
     kicker: 'Benodigdheden',
