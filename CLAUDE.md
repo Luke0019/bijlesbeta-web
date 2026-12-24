@@ -717,9 +717,28 @@ what shouldn't be undone:
 - **Four Utrecht subject landings** (`wiskunde-utrecht`, `wiskunde-b-utrecht`,
   `natuurkunde-utrecht`, `scheikunde-utrecht`) in `app/data/landings.ts`. A
   landing may now carry `levels` (the per-year list under the SEO text) and
-  `faqs` (its own questions in place of the sitewide ones). Each has copy of
+  `faqs` (its own questions in place of the sitewide ones). Every subject
+  landing has `levels`, the five Groningen ones included; only the Utrecht
+  pages have `faqs`. Each has copy of
   its own; a landing that is another one with the city swapped is what
   Google's doorway policy is about, so don't add a city that way.
+- **The per-year lists are checked against sources**, listed in `docs/SEO.md`:
+  the exam programmes for what is examined, school PTAs for the year it falls
+  in. Schools differ in the order, which is what `levels.note` says under the
+  Groningen lists. No sentence is shared between a Groningen and a Utrecht list.
+- **The lesson is at home or in a public place**, in both cities (the owner's
+  decision of 24 December 2026). Every landing says so. "Aan huis" stays in
+  titles and headings because people search for it; don't name a library or an
+  address, and bijles paid with a U-pas is at Utrecht Science Park.
+- **`/bijles-geven-utrecht`** is for students who want to give bijles there
+  (`app/data/bijles-geven-utrecht.ts`): its own text around the
+  `ApplicationForm` of `/docent-worden`, and the two link to each other. It
+  names no amounts and follows the vocabulary rule for docenten under
+  "Redirects". It is a page file beside `bijles-[slug].vue` and wins from it.
+- **No nationwide subject pages** (`/bijles-wiskunde` without a city) and no
+  new copy that promises examentraining; `docs/SEO.md` has the reasons.
+- **`wat-kost-bijles` quotes other companies' prices**, each with its source
+  and the date it was read (`PRICES_READ`). Re-read them before moving the date.
 - **`Voor ouders` in the kennisbank**, five articles in
   `app/data/kennisbank-ouders.ts`. They open on a paragraph that answers the
   title, read their prices off `pricingPlans`, link the source beside every
@@ -729,7 +748,8 @@ what shouldn't be undone:
 - **Short additions only on existing pages**: a price sentence under the
   ladder on `/tarieven` (`pricingAnswer`), one line to Utrecht under the
   homepage's subjects (`utrechtPointer`), a footer link, Utrecht in
-  `areaServed`, and a real intro on `/bijles-aan-huis-utrecht`. No existing
+  `areaServed`, a real intro on `/bijles-aan-huis-utrecht`, and a line to the
+  Utrecht docent page on `/docent-worden`. No existing
   title changed. The campaign pages were not touched.
 - **A docent who left gets a 301**, from `server/middleware/former-docenten.ts`:
   a profile that is in the snapshot but no longer in the live roster goes to

@@ -3,11 +3,47 @@
 Onderzoek van 16 december 2026, gericht op ouders die bijles zoeken in
 Groningen en Utrecht. Cijfers komen uit Search Console (via de koppeling in
 PostHog, project "Bijles Beta", data t/m 13 december 2026) en uit PostHog
-zelf. Zoekvolumes zijn niet gemeten: er is geen zoekwoordtool gebruikt, alle
-vertoningen zijn de eigen Search Console-cijfers.
+zelf. Alle vertoningen zijn de eigen Search Console-cijfers. De zoekvolumes
+kwamen er op 24 december 2026 bij, uit AnswerThePublic: zie "Gemeten
+zoekvolumes".
 
 **Hermeten: rond 13 januari 2027** (vier weken na dit onderzoek), en opnieuw
 vier weken nadat deze wijzigingen live staan.
+
+## Gemeten zoekvolumes
+
+Bron: AnswerThePublic, Nederland, december 2026; hier vastgelegd op 24
+december 2026. Zoekopdrachten per maand. Varianten van dezelfde vraag
+overlappen, dus tel ze niet op. Hoe moeilijk een term te winnen is, is niet
+gemeten.
+
+| Thema | Zoekterm (volume) | Pagina die erop mikt |
+| --- | --- | --- |
+| Vak zonder stad | bijles wiskunde (1000), natuurkunde (390), scheikunde (260) | geen eigen pagina, zie hieronder; de homepage en de vakpagina's per stad |
+| Wiskunde A en B | wiskunde b (170), wiskunde a (110) | `/bijles-wiskunde-b-groningen/`, `/bijles-wiskunde-a-groningen/`, `/bijles-wiskunde-b-utrecht/` |
+| Vak + leerjaar | scheikunde havo 5 (50), vwo 5 (50), havo 4 (40), vwo 6 (30); natuurkunde vwo 5 (40), vwo 6 (40) | het blok per leerjaar op de vakpagina's |
+| Bijles + stad | bijles utrecht (170), bijles groningen (90) | `/bijles-aan-huis-utrecht/`, `/` |
+| Vak + stad | wiskunde bijles utrecht (70), bijles groningen wiskunde (40), natuurkunde of scheikunde + stad (10 per stuk) | de vakpagina's per stad |
+| Aan huis | bijles wiskunde aan huis (140) | `/bijles-aan-huis-groningen/`, `/bijles-aan-huis-utrecht/` en de vakpagina's |
+| Kosten | bijles wiskunde kosten (40), tarief (30), wat kost (20) | `/kennisbank/wat-kost-bijles/`, `/tarieven/` |
+| Bijles geven | bijles geven in utrecht (110), bijles geven groningen (90) | `/bijles-geven-utrecht/`, `/docent-worden/` |
+| Examentraining | examentraining wiskunde (170), vwo wiskunde b (110), wiskunde a havo (70) | niets nieuws: besluit van 24 december 2026 |
+
+**Waarom er geen landelijke vakpagina's komen.** `/bijles-wiskunde/` zonder
+stad mikt op het grootste getal in de tabel, maar er wordt alleen in Groningen
+en Utrecht lesgegeven. De meeste bezoekers zou je dus moeten teleurstellen, en
+de pagina zou concurreren met de homepage en de vakpagina's per stad, die de
+posities nu dragen.
+
+## Besluiten van 24 december 2026
+
+- **Leslocatie.** In Utrecht en in Groningen kan de bijles thuis of op een
+  openbare plek, zoals de bibliotheek. De landingspagina's zeggen allebei.
+  "Aan huis" blijft staan, ook in titels en koppen, want daar wordt op gezocht.
+  Noem geen specifieke bibliotheken of adressen. Bijles met een U-pas is op
+  Utrecht Science Park.
+- **Geen examentraining.** Daar gebeurt nu niets mee. `/examentraining/` blijft
+  zoals hij is en nieuwe tekst belooft het niet.
 
 ## Diagnose
 
@@ -116,7 +152,9 @@ controleren. Op u-pas.nl is Bijles Bèta niet gevonden tussen de aanbieders
 | 11 | Vermelding op u-pas.nl controleren | Vermeldingen | `/u-pas/` belooft betalen met tegoed | eigenaar | open |
 | 12 | Telefoonboek en Trustpilot op orde | Vermeldingen | andere naam, ander adres, 0 reviews | eigenaar | open |
 | 13 | `/bijles-aan-huis/` samenvoegen met `/bijles-aan-huis-groningen/` | Begrijpelijk | identieke tekst | beslissing | open |
-| 14 | Groningse vakpagina's eigen inhoud geven | Inhoud | wiskundepagina op 13, homepage op 3 | beslissing | open |
+| 14 | Groningse vakpagina's eigen inhoud geven | Inhoud | wiskundepagina op 13, homepage op 3 | gebouwd | klaar |
+| 15 | Pagina voor studenten die bijles willen geven in Utrecht | Inhoud | 110 per maand, geen pagina | gebouwd | klaar |
+| 16 | Prijsvragen onder eigen kopjes in het prijsartikel | Inhoud | kosten, tarief en wat kost: 20 tot 40 per maand | gebouwd | klaar |
 
 ## Zoekthema's
 
@@ -124,12 +162,13 @@ controleren. Op u-pas.nl is Bijles Bèta niet gevonden tussen de aanbieders
 | --- | --- | --- | --- | --- |
 | Bijles + stad | bijles groningen, bijles utrecht | ketens met stadspagina's | `/`, `/bijles-aan-huis-utrecht/` | Groningen staat, Utrecht aangevuld |
 | Vak + Utrecht | bijles wiskunde b utrecht | sjabloonpagina's, marktplaatsen | vier nieuwe pagina's | nieuw |
-| Vak + Groningen | bijles natuurkunde groningen | ketens | bestaande vakpagina's | verbeteren (beslissing) |
-| Vak + klas | bijles wiskunde b vwo 5 | ketens | lijst per leerjaar op de Utrecht-vakpagina's | nieuw |
+| Vak + Groningen | bijles natuurkunde groningen | ketens | bestaande vakpagina's, nu met een blok per leerjaar | aangevuld |
+| Vak + klas | bijles wiskunde b vwo 5 | ketens | blok per leerjaar op alle vakpagina's, Groningen en Utrecht | nieuw |
 | Kosten | wat kost bijles per uur | ketens, blogs | `/tarieven/`, `/kennisbank/wat-kost-bijles/` | nieuw |
 | Vergoeding | bijles vergoeding, stichting leergeld bijles | landelijke uitleg | `/kennisbank/vergoeding-bijles/`, `/u-pas/` | nieuw |
 | Kiezen | wiskunde a of b, bijles of huiswerkbegeleiding, helpt bijles | ketens | drie artikelen in Voor ouders | nieuw |
-| Examen | examentraining groningen | landelijke trainers | `/examentraining/` | verbeteren (beslissing) |
+| Bijles geven | bijles geven in utrecht | platforms en bureaus | `/bijles-geven-utrecht/`, `/docent-worden/` | nieuw |
+| Examen | examentraining groningen | landelijke trainers | `/examentraining/` | niets doen (besluit 24 december) |
 | Dorpen en wijken | bijles zeist, bijles haren | ketensjablonen | geen | niet doen |
 | Huiswerkbegeleiding | huiswerkbegeleiding groningen | instituten met vestigingen | alleen het uitlegartikel | niet doen |
 
@@ -146,11 +185,22 @@ Nieuwe pagina's:
   `heeft-mijn-kind-bijles-nodig`, `bijles-of-huiswerkbegeleiding`. Elk opent
   met een alinea die de vraag beantwoordt en los te lezen is.
 
+- `/bijles-geven-utrecht/`: voor bètastudenten in Utrecht, met eigen tekst en
+  het aanmeldformulier van `/docent-worden/`. De twee pagina's linken naar
+  elkaar.
+
+Groningse vakpagina's (wiskunde, wiskunde A, wiskunde B, natuurkunde,
+scheikunde): een blok per leerjaar en een alinea met links naar de kennisbank.
+Titels, koppen en beschrijvingen zijn gelijk gebleven.
+
 Korte aanvullingen op bestaande pagina's:
 
 - `/bijles-aan-huis-utrecht/`: de placeholder-intro vervangen, een alinea met
   links naar de vakpagina's en de U-pas, en de Utrecht-vragen in plaats van de
   algemene.
+- Alle landingspagina's: de les kan thuis of op een openbare plek.
+- `/kennisbank/wat-kost-bijles/`: eigen kopjes voor het normale uurtarief en
+  voor de kosten van bijles wiskunde.
 - `/tarieven/`: onder de prijsladder één alinea die de prijzen als zin zegt.
 - Homepage: één regel onder de vakken die naar Utrecht wijst.
 - Footer: "Bijles in Utrecht" in de kolom Vakken.
@@ -164,8 +214,8 @@ Techniek:
 - Prijzen in de nieuwe teksten worden uit `pricingPlans` en `looseLesson`
   gelezen, niet overgetypt.
 
-Niet aangeraakt: titels van bestaande pagina's, de advertentiepagina's, het
-hoofdmenu en de Groningse vakpagina's.
+Niet aangeraakt: titels van bestaande pagina's, de advertentiepagina's en het
+hoofdmenu.
 
 ## Bronnen voor feiten over anderen
 
@@ -184,8 +234,38 @@ Gelezen op 16 december 2026. Herlees ze voordat je een artikel aanpast.
 Bedragen (U-pas-tegoed, inkomensgrenzen) staan bewust niet in de artikelen:
 ze veranderen per jaar en de bron is daar zelf niet eenduidig over.
 
+### Prijzen van anderen
+
+Gelezen op 24 december 2026, voor `/kennisbank/wat-kost-bijles/`.
+
+| Feit | Bron |
+| --- | --- |
+| Middelste tarief €20 per uur over 990 docenten, ook voor wiskunde; eenmalig vanaf €59 | [De Bijlesgroep, tarieven](https://debijlesgroep.nl/tarieven/) |
+| LVSI: de meeste professionele aanbieders €27,50 tot €45 per uur (artikel van 16 februari 2024) | [Radar](https://radar.avrotros.nl/artikel/op-zoek-naar-een-bijlesdocent-waar-kun-je-op-letten-60211) |
+| Bijles wiskunde €24 tot €54 per uur, naar ervaring van de docent en aantal lessen | [Bijles Aan Huis](https://bijlesaanhuis.nl/bijles/wiskunde) |
+
+### Leerstof per leerjaar
+
+Gelezen op 24 december 2026, voor de blokken op de Groningse vakpagina's. Het
+examenprogramma zegt wat er geëxamineerd wordt, niet in welk jaar. De verdeling
+over de jaren komt uit programma's van toetsing (PTA's) van scholen; scholen
+verschillen daarin, en dat staat onder elk blok.
+
+| Wat | Bron |
+| --- | --- |
+| Wiskunde A | Examenprogramma [havo](https://www.examenblad.nl/2027/havo/documenten/examenprogramma-wiskunde-a-havo) en [vwo](https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-wiskunde-a-vwo-2018) |
+| Wiskunde B | Examenprogramma [havo](https://www.examenblad.nl/2027/havo/documenten/examenprogramma-wiskunde-b-havo) en [vwo](https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-wiskunde-b-vwo-2018) |
+| Natuurkunde | Examenprogramma [havo](https://www.examenblad.nl/2027/havo/documenten/examenprogramma-natuurkunde-havo) en [vwo](https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-natuurkunde-vwo) |
+| Scheikunde | Examenprogramma [havo](https://www.examenblad.nl/2027/havo/documenten/examenprogramma-scheikunde-havo) en [vwo](https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-scheikunde-vwo) |
+| Wiskunde klas 1 tot en met 3 | SLO, [tussendoelen wiskunde havo en vwo](https://slo.nl/publish/pages/3022/overzicht-tussendoelen-wiskunde-havo-en-vwo.pdf) |
+| Natuurkunde en scheikunde klas 3 | SLO, [kennisbasis natuurwetenschappen onderbouw](https://webspace.science.uu.nl/~moold101/plg/kennisbasis-natuurwetenschappen-en-technologie-voor-de-onderbouw-vo.pdf) |
+| Verdeling havo 4 en 5 | PTA's van [2College](https://www.2college.nl/content/uploads/sites/8/PTA-havo-cohort-25-27.pdf), [Het Bouwens](https://www.hetbouwens.nl/media/shwjawfk/cohort-havo-2025-2027.pdf) en [Canisius College](https://canisiuscollege.nl/wp-content/uploads/2025/10/pta-5-havo-schooljaar-2025-2026.pdf) |
+| Verdeling vwo 4 tot en met 6 | PTA's van het Berlage Lyceum, [cohort 2021-2024](https://berlage.espritscholen.nl/fileadmin/berlage-lyceum/PTA/VWO/2024-25/Totaaloverzicht_PTA_VWO_21-24.pdf) en [cohort 2023-2026](https://berlage.espritscholen.nl/fileadmin/berlage-lyceum/PTA/VWO/Totaaloverzicht_PTO_en_PTA_4_VWO_cohort_23-26.pdf) |
+
 ## Niet doen, en waarom
 
+- **Landelijke vakpagina's** zoals `/bijles-wiskunde/`. Zie "Gemeten
+  zoekvolumes".
 - **Een pagina per dorp of wijk.** Pagina's die alleen in plaatsnaam
   verschillen vallen onder Googles spambeleid voor doorway-pagina's.
 - **`llms.txt`.** Google negeert het en geen assistent zegt het te gebruiken.
@@ -207,17 +287,17 @@ ze veranderen per jaar en de bron is daar zelf niet eenduidig over.
 2. **U-pas.** De site zegt dat je met U-pas-tegoed kunt betalen; op u-pas.nl
    was de vermelding niet te vinden. Klopt het nog?
 3. **Utrecht-feiten.** De nieuwe pagina's zeggen alleen wat al elders op de
-   site stond: aan huis, universitaire bèta-studenten, met U-pas op Utrecht
+   site stond, plus het besluit over de leslocatie: thuis of op een openbare
+   plek, universitaire bèta-studenten, met U-pas op Utrecht
    Science Park. Omliggende plaatsen (De Bilt, Zeist, Houten, Nieuwegein)
    staan er niet in, omdat nergens vastligt of jullie daar komen.
 4. **`/bijles-aan-huis/` samenvoegen** met de Groningse versie (punt 13).
-5. **Groningse vakpagina's en examentraining** aanscherpen (punt 14). Buiten
-   deze ronde gehouden, omdat de opdracht "alleen nieuwe pagina's en korte
-   aanvullingen" was.
+5. **`/bijles-geven-utrecht/` nalezen.** De pagina noemt geen bedragen en zegt
+   dat een student naar de vergoeding kan vragen bij de kennismaking.
 
 ## Wat niet te meten was
 
-- Zoekvolumes (geen zoekwoordtool).
+- Hoe moeilijk een zoekterm te winnen is: AnswerThePublic gaf alleen volumes.
 - De volgorde van concurrenten in Google.nl: de gebruikte zoektool geeft geen
   Nederlandse lokale resultaten.
 - Het Google Bedrijfsprofiel en Bing Webmaster Tools (alleen met login).
