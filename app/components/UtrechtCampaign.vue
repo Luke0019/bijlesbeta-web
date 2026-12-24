@@ -87,14 +87,7 @@ onBeforeUnmount(() => observer?.disconnect())
     <!-- The hero runs on a photograph with an ink wash that is heaviest under
          the copy, and carries the page's own header inside it. -->
     <section ref="hero" class="relative isolate overflow-hidden bg-ink-900 pb-[clamp(48px,7vw,88px)]">
-      <img
-        src="/img/home-hero.jpg"
-        alt=""
-        width="2400"
-        height="1350"
-        fetchpriority="high"
-        class="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
-      >
+      <HeroPhoto />
       <div
         class="pointer-events-none absolute inset-0 -z-10 bg-linear-100 from-ink-900/65 from-0% via-ink-900/40 via-50% to-ink-900/10"
         aria-hidden="true"

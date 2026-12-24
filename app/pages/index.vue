@@ -38,14 +38,7 @@ useSeo({
       id="top"
       class="relative isolate overflow-hidden bg-ink-900 px-[clamp(16px,4vw,24px)] pt-[140px] md:pt-[195px] desk:pt-[240px] pb-[calc(clamp(56px,8vw,112px)+56px)]"
     >
-      <img
-        src="/img/home-hero.jpg"
-        alt=""
-        width="2400"
-        height="1350"
-        fetchpriority="high"
-        class="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
-      >
+      <HeroPhoto />
       <div
         class="absolute inset-0 -z-10 bg-ink-900/70 md:bg-transparent md:bg-linear-to-r md:from-ink-900/85 md:via-ink-900/55 md:to-ink-900/0"
         aria-hidden="true"
