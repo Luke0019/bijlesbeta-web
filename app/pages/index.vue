@@ -5,6 +5,7 @@ import {
   story,
   subjectCards,
   teamIntro,
+  utrechtPointer,
 } from '~/data/site'
 
 // The hero photograph runs up behind the floating header bar.
@@ -120,6 +121,13 @@ useSeo({
             </div>
           </article>
         </div>
+
+        <p class="mt-[clamp(20px,2.5vw,28px)] text-center text-[15px] leading-[28px]">
+          {{ utrechtPointer.text }}
+          <NuxtLink :to="utrechtPointer.link.to" class="border-b-[1.5px] border-ink-900 font-semibold">
+            {{ utrechtPointer.link.label }}&nbsp;→
+          </NuxtLink>
+        </p>
       </div>
     </section>
 
