@@ -707,6 +707,36 @@ and above the contact rows on `/aanmelden`, from `contact.person`. Neither
 live page had it. `persoonlijk-contact.webp` and `teamuitje-2025.webp` were supplied at
 1024px and 1500px wide, so both are soft on a retina screen.
 
+## The December 2026 SEO pass
+
+`docs/SEO.md` holds the research this came from (Search Console figures, what
+was built, what was deliberately left alone, and the owner's open decisions).
+Read it before adding a landing or a kennisbank article. What it changed, and
+what shouldn't be undone:
+
+- **Four Utrecht subject landings** (`wiskunde-utrecht`, `wiskunde-b-utrecht`,
+  `natuurkunde-utrecht`, `scheikunde-utrecht`) in `app/data/landings.ts`. A
+  landing may now carry `levels` (the per-year list under the SEO text) and
+  `faqs` (its own questions in place of the sitewide ones). Each has copy of
+  its own; a landing that is another one with the city swapped is what
+  Google's doorway policy is about, so don't add a city that way.
+- **`Voor ouders` in the kennisbank**, five articles in
+  `app/data/kennisbank-ouders.ts`. They open on a paragraph that answers the
+  title, read their prices off `pricingPlans`, link the source beside every
+  fact about somebody else's scheme, and count their own words. They are
+  signed `Bijles Bèta` (`ORGANISATION_AUTHOR`), which `useArticleJsonLd` turns
+  into the organisation node rather than a Person.
+- **Short additions only on existing pages**: a price sentence under the
+  ladder on `/tarieven` (`pricingAnswer`), one line to Utrecht under the
+  homepage's subjects (`utrechtPointer`), a footer link, Utrecht in
+  `areaServed`, and a real intro on `/bijles-aan-huis-utrecht`. No existing
+  title changed. The campaign pages were not touched.
+- **A docent who left gets a 301**, from `server/middleware/former-docenten.ts`:
+  a profile that is in the snapshot but no longer in the live roster goes to
+  `/over-ons/onze-docenten/`. A slug that never existed is still a 404.
+- **Article tables narrow their padding below 768px** and may hyphenate; a
+  three-column table ran off a phone screen otherwise.
+
 ## Design work
 
 The design is applied to `/`, `/over-ons`, `/tarieven`, `/aanmelden`,
