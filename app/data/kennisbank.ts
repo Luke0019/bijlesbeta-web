@@ -22,6 +22,8 @@
  * QuickLaTeX plugin the live site renders it with; `TeX.vue` renders it here.
  */
 
+import { parentArticles } from '~/data/kennisbank-ouders'
+
 export type Run =
   | string
   | { text: string; bold?: boolean; em?: boolean; sub?: boolean; sup?: boolean; link?: string }
@@ -106,7 +108,16 @@ export const kennisbankCategories = [
   { slug: 'examenstof', name: 'Examenstof' },
   { slug: 'statistiek', name: 'Statistiek' },
   { slug: 'studietips', name: 'Studietips' },
+  // For the parent, not the pupil: cost, choosing, when bijles makes sense.
+  // Added in December 2026 (docs/SEO.md); the live site never had it.
+  { slug: 'voor-ouders', name: 'Voor ouders' },
 ] as const
+
+/**
+ * The byline of an article the company signs itself rather than one docent.
+ * `useArticleJsonLd` points such an article at the organisation node.
+ */
+export const ORGANISATION_AUTHOR = 'Bijles Bèta'
 
 export type KennisbankCategory = (typeof kennisbankCategories)[number]
 
@@ -3560,6 +3571,8 @@ export const articles: Article[] = [
       },
     ],
   },
+  // The articles for parents live in their own file; see its header.
+  ...parentArticles,
 ]
 
 /**
@@ -3583,6 +3596,7 @@ export const filterTags = [
   'Statistiek',
   'Wiskunde',
   'Wiskunde A',
+  'Voor ouders',
 ] as const
 
 export function findArticle(slug: string) {

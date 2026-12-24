@@ -676,6 +676,25 @@ export const pricingIntro = {
   body: 'Met pakketten motiveren we leerlingen om structureel bijles te nemen. Uit ervaring blijkt dat dit de beste manier is om de stof beter te begrijpen en tot een beter resultaat te komen. Een pakket loopt per periode van 4 lesweken.',
 } as const
 
+/**
+ * The plain answer to "wat kost bijles", under the price ladder on /tarieven.
+ * Search Console showed that page at position 45–70 for every cost question
+ * (docs/SEO.md): it had the prices in cards and no sentence that states them.
+ * The figures are read off `pricingPlans` and `looseLesson` where it renders.
+ */
+export const pricingAnswer = {
+  title: 'Wat kost bijles bij Bijles Bèta?',
+  body: (lowest: number, highest: number, loose: number) =>
+    `Bijles wiskunde, natuurkunde of scheikunde kost bij ons €${lowest} tot €${highest} per uur met een pakket, en €${loose} per uur voor een losse les. De proefles is gratis. We rekenen geen inschrijf- of bemiddelingskosten; alleen buiten de stad kan er een reiskostenvergoeding van 5 euro per les bij komen.`,
+  link: { label: 'Waar let je op bij de kosten van bijles?', to: '/kennisbank/wat-kost-bijles' },
+} as const
+
+/** The line under the homepage's subjects that says we are in Utrecht too. */
+export const utrechtPointer = {
+  text: 'Woon je in Utrecht? Daar geven we ook bijles aan huis.',
+  link: { label: 'Bijles in Utrecht', to: '/bijles-aan-huis-utrecht' },
+} as const
+
 /** How the pricing packages work — the list beside the photo on Tarieven. */
 export const pricingNotes = [
   'Een pakket loopt vier lesweken. Je kiest zelf je startweek.',
