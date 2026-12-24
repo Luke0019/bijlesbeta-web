@@ -12,6 +12,8 @@
  * page: inleiding, sub_titel, seo_tekst_titel, seo_tekst).
  */
 
+import { faqs, looseLesson, pricingPlans } from '~/data/site'
+
 export type LandingSegment = {
   text: string
   /** Present when this segment is an inline cross-link to another page. */
@@ -41,6 +43,66 @@ export type LandingPage = {
   seoDescription: string
   image: string
   imageAlt: string
+  /**
+   * What the subject covers per school year, printed as a list under the SEO
+   * paragraphs. Only the Utrecht subject pages carry one: it is what makes
+   * them more than the Groningen page with another city in it.
+   */
+  levels?: { title: string; items: { label: string; body: string }[] }
+  /**
+   * The page's own questions, in place of the sitewide `faqs`. `FaqSection`
+   * emits the FAQPage markup from whatever it renders, so these stay in step.
+   */
+  faqs?: { question: string; lead?: string; answer: string }[]
+}
+
+/** The package rates, read off the plans so a price change can't leave a landing behind. */
+const packageRates = pricingPlans.map((plan) => plan.price)
+const lowestRate = Math.min(...packageRates)
+const highestRate = Math.max(...packageRates)
+
+/** The two sitewide questions that hold in every city, by their own wording. */
+const sharedFaqs = faqs.filter(
+  (item) => item.question.startsWith('Wanneer en hoe betaal ik') || item.question.includes('afzeggen'),
+)
+
+/**
+ * The questions on the Utrecht pages. The sitewide set speaks of Groningen
+ * (the examentraining, meeting at the library outside the city), so Utrecht
+ * gets its own: where the lesson is, what it costs, the U-pas and who teaches.
+ * Every answer restates something the site already says elsewhere — the
+ * campaign pages, `/u-pas` and `/tarieven` — and nothing new.
+ */
+function utrechtFaqs(subject?: string): NonNullable<LandingPage['faqs']> {
+  // "bijles wiskunde B in Utrecht" on a subject page, "bijles in Utrecht" on the city's own.
+  const bijles = subject ? `bijles ${subject}` : 'bijles'
+
+  return [
+    {
+      question: `Waar is de ${bijles} in Utrecht?`,
+      lead: 'Bij jou thuis.',
+      answer:
+        'Onze docenten komen bij je thuis in Utrecht, op een vast moment in de week. Heb je een U-pas, dan is de bijles 1-op-1 op Utrecht Science Park.',
+    },
+    {
+      question: `Wat kost ${bijles} in Utrecht?`,
+      lead: `Met een pakket €${lowestRate} tot €${highestRate} per uur.`,
+      answer: `Hoe meer uren per periode van vier lesweken, hoe lager het uurtarief. Een losse les kost €${looseLesson.price} per uur. De proefles is gratis en we rekenen geen inschrijf- of bemiddelingskosten.`,
+    },
+    {
+      question: 'Kan ik de bijles betalen met mijn U-pas?',
+      lead: 'Ja.',
+      answer:
+        'Je kunt het tegoed van je U-pas gebruiken voor bijles wiskunde, natuurkunde of scheikunde. Laat bij je aanmelding weten dat je een U-pas hebt. Op de pagina Bijles met je U-pas staat hoe het werkt.',
+    },
+    {
+      question: 'Wie geeft de bijles?',
+      lead: 'Universitaire bèta-studenten.',
+      answer:
+        'Al onze docenten zijn universitair bèta-student. Ze hebben de stof zelf kort geleden gehad en gebruiken haar dagelijks in hun studie. In de gratis proefles maak je kennis met je docent en maken jullie samen een plan.',
+    },
+    ...sharedFaqs,
+  ]
 }
 
 export const landings: LandingPage[] = [
@@ -233,11 +295,10 @@ export const landings: LandingPage[] = [
     title: 'Bijles aan huis Utrecht',
     metaTitle: 'Bijles wiskunde, natuurkunde en scheikunde in Utrecht | Bijles Bèta',
     kicker: 'Geen reistijd, geen gedoe.',
-    // The source page's hero intro was left as generic placeholder copy
-    // (identical to the abandoned draft stub pages) — write a real one
-    // before shipping, ideally naming Utrecht specifically.
+    // The source page's hero intro was generic placeholder copy; this one
+    // says what the page is about, in words the campaign pages already use.
     intro:
-      'We willen de leerling aanmoedigen om met regelmaat bijles te nemen. Juist met regelmaat krijg je waar voor je geld, dat werkt efficiënt.',
+      'Bijles wiskunde, natuurkunde en scheikunde bij jou thuis in Utrecht, van universitaire bèta-studenten. Wekelijks op een vast moment, en de proefles is gratis.',
     seoTitle: 'Bijles aan huis in Utrecht',
     seoDescription:
       'Bijles aan huis in Utrecht voor wiskunde, natuurkunde en scheikunde. Ervaren bètastudenten aan huis, wekelijks op een vast moment. Plan nu een proefles!',
@@ -246,9 +307,130 @@ export const landings: LandingPage[] = [
     seoParagraphs: [
       [{ text: 'Zoek je bijles aan huis in Utrecht? Bij Bijles Bèta komen onze docenten naar jou toe. Geen reistijd naar een bijlesinstituut, geen wachten in een overvolle studiezaal. Gewoon thuis, aan je eigen bureau, met al je boeken binnen handbereik.' }],
       [{ text: 'Waarom bijles aan huis werkt? Je bent ontspannen in je eigen omgeving. Geen stress van een onbekende locatie. Je ouders kunnen eventueel meekijken hoe het gaat. En na de les kun je direct verder met je huiswerk - de docent heeft je net uitgelegd hoe het moet.' }],
-      [{ text: 'Bijles aan huis is beschikbaar voor ' }, { text: 'vmbo', to: '/bijles-vmbo' }, { text: ', ' }, { text: 'havo', to: '/bijles-havo' }, { text: ' en ' }, { text: 'vwo', to: '/bijles-vwo' }, { text: ' leerlingen. Of je nu ' }, { text: 'wiskunde A', to: '/bijles-wiskunde-a-groningen' }, { text: ', ' }, { text: 'wiskunde B', to: '/bijles-wiskunde-b-groningen' }, { text: ' of een ander bèta vak volgt - wij hebben een passende docent.' }],
+      [{ text: 'In Utrecht geven we bijles ' }, { text: 'wiskunde', to: '/bijles-wiskunde-utrecht' }, { text: ', ' }, { text: 'wiskunde B', to: '/bijles-wiskunde-b-utrecht' }, { text: ', ' }, { text: 'natuurkunde', to: '/bijles-natuurkunde-utrecht' }, { text: ' en ' }, { text: 'scheikunde', to: '/bijles-scheikunde-utrecht' }, { text: '. Heb je een U-pas? Dan kun je de bijles ' }, { text: 'met je U-pas-tegoed betalen', to: '/u-pas' }, { text: '.' }],
+      [{ text: 'Bijles aan huis is beschikbaar voor ' }, { text: 'vmbo', to: '/bijles-vmbo' }, { text: ', ' }, { text: 'havo', to: '/bijles-havo' }, { text: ' en ' }, { text: 'vwo', to: '/bijles-vwo' }, { text: ' leerlingen. Of je nu wiskunde A, ' }, { text: 'wiskunde B', to: '/bijles-wiskunde-b-utrecht' }, { text: ' of een ander bèta vak volgt - wij hebben een passende docent.' }],
       [{ text: 'Bekijk onze ' }, { text: 'tarieven', to: '/tarieven' }, { text: ' of lees ' }, { text: 'hoe het werkt', to: '/zo-werkt-het' }, { text: '. We starten met een gratis proefles!' }],
     ],
+    faqs: utrechtFaqs(),
+  },
+  /*
+    The Utrecht subject pages. Added in December 2026 because Search Console
+    showed /bijles-aan-huis-utrecht/ carrying every Utrecht query alone
+    (docs/SEO.md). Each has its own copy, its own per-year list and the
+    Utrecht questions; none is a Groningen page with the city swapped, which
+    is what Google's doorway policy is about. Don't add a city this way
+    without content of its own.
+  */
+  {
+    slug: 'wiskunde-utrecht',
+    title: 'Bijles Wiskunde in Utrecht',
+    kicker: 'Wiskunde bijles aan huis in Utrecht',
+    intro:
+      'Bijles wiskunde bij jou thuis in Utrecht, van de brugklas tot het eindexamen. Een universitaire bèta-student legt het uit tot het klikt, elke week op een vast moment.',
+    seoTitle: 'Van achterstand naar overzicht',
+    seoDescription:
+      'Bijles wiskunde in Utrecht, bij jou thuis. Universitaire bèta-studenten helpen met wiskunde in de onderbouw, wiskunde A en wiskunde B. ✓ Gratis proefles',
+    image: '/img/uitleg-b.webp',
+    imageAlt: 'Docent legt wiskunde uit tijdens de bijles',
+    seoParagraphs: [
+      [{ text: 'Zoek je bijles wiskunde in Utrecht? Wiskunde bouwt elk hoofdstuk voort op het vorige. Wie in klas 2 de vergelijkingen niet goed onder de knie krijgt, loopt in klas 3 vast bij kwadratische verbanden. Daarom zoeken onze docenten eerst uit waar het gat zit, en beginnen ze daar.' }],
+      [{ text: 'De bijles is 1-op-1 en bij jou thuis in Utrecht. Je docent werkt met het boek en de planning van school, en oefent vooral veel: wiskunde leer je door opgaven te maken, niet door ze na te lezen. In de bovenbouw helpen we met wiskunde A en met ' }, { text: 'wiskunde B', to: '/bijles-wiskunde-b-utrecht' }, { text: '.' }],
+      [{ text: 'Loopt je kind ook vast bij een ander bètavak? Dezelfde docent kan vaak ook ' }, { text: 'natuurkunde', to: '/bijles-natuurkunde-utrecht' }, { text: ' of ' }, { text: 'scheikunde', to: '/bijles-scheikunde-utrecht' }, { text: ' meenemen. In onze ' }, { text: 'kennisbank', to: '/kennisbank' }, { text: ' leggen onze docenten onderwerpen uit met een voorbeeldvraag, bijvoorbeeld ' }, { text: 'lineaire verbanden', to: '/kennisbank/lineaire-verbanden' }, { text: ' en ' }, { text: 'rekenen met procenten', to: '/kennisbank/rekenen-met-procenten' }, { text: '.' }],
+      [{ text: 'Bekijk onze ' }, { text: 'tarieven', to: '/tarieven' }, { text: ' of lees meer over ' }, { text: 'bijles aan huis in Utrecht', to: '/bijles-aan-huis-utrecht' }, { text: '. We starten altijd met een gratis proefles.' }],
+    ],
+    levels: {
+      title: 'Wiskunde per leerjaar',
+      items: [
+        { label: 'Klas 1 en 2', body: 'Rekenen met breuken en negatieve getallen, letterrekenen, lineaire verbanden en de eerste vergelijkingen.' },
+        { label: 'Klas 3', body: 'Kwadratische verbanden, ontbinden in factoren, de stelling van Pythagoras, goniometrie en de keuze tussen wiskunde A en B.' },
+        { label: 'Havo 4 en 5', body: 'Wiskunde A met statistiek, verbanden en veranderingen, of wiskunde B met differentiëren, goniometrie en meetkunde met coördinaten.' },
+        { label: 'Vwo 4, 5 en 6', body: 'Wiskunde A met statistiek en kansrekening, of wiskunde B met differentiëren, integreren, goniometrie en logaritmen.' },
+      ],
+    },
+    faqs: utrechtFaqs('wiskunde'),
+  },
+  {
+    slug: 'wiskunde-b-utrecht',
+    title: 'Bijles Wiskunde B in Utrecht',
+    kicker: 'Wiskunde B bijles aan huis in Utrecht',
+    intro:
+      'Bijles wiskunde B bij jou thuis in Utrecht, voor havo 4 en 5 en vwo 4 tot en met 6. Van een universitaire bèta-student die differentiëren en integreren dagelijks gebruikt.',
+    seoTitle: 'Wiskunde B, stap voor stap',
+    seoDescription:
+      'Bijles wiskunde B in Utrecht voor havo en vwo. Differentiëren, integreren en goniometrie, uitgelegd door universitaire bèta-studenten bij jou thuis. ✓ Gratis proefles',
+    image: '/img/bord.webp',
+    imageAlt: 'Docent werkt een wiskunde B-opgave uit op het bord',
+    seoParagraphs: [
+      [{ text: 'Zoek je bijles wiskunde B in Utrecht? Wiskunde B is een vak waar veel leerlingen in de bovenbouw op vastlopen. Het tempo ligt hoog en elke toets vraagt om algebra die vlot en zonder fouten moet gaan. Eén gemist hoofdstuk werkt door in alles wat erna komt.' }],
+      [{ text: 'Onze docenten studeren zelf een bèta-studie en gebruiken deze wiskunde elke dag. Ze beginnen bij het idee achter een regel: wat is een afgeleide, en waarom werkt de kettingregel zo? Daarna volgt het oefenen, eerst met opgaven uit het boek en richting het examen met oude examenopgaven op tijd.' }],
+      [{ text: 'In onze kennisbank staan uitgewerkte voorbeelden van precies deze stof: ' }, { text: 'wat een afgeleide betekent', to: '/kennisbank/afgeleide-functies' }, { text: ', ' }, { text: 'technieken voor differentiëren', to: '/kennisbank/technieken-voor-differentieren' }, { text: ' en ' }, { text: 'substitutie', to: '/kennisbank/substitutie' }, { text: '. Twijfelt je kind nog tussen wiskunde A en B? Lees dan ' }, { text: 'wiskunde A of B kiezen', to: '/kennisbank/wiskunde-a-of-b' }, { text: '.' }],
+      [{ text: 'De bijles is 1-op-1 en ' }, { text: 'bij jou thuis in Utrecht', to: '/bijles-aan-huis-utrecht' }, { text: '. Bekijk onze ' }, { text: 'tarieven', to: '/tarieven' }, { text: ' en start met een gratis proefles. Zoek je hulp bij wiskunde in de onderbouw of bij wiskunde A? Kijk dan bij ' }, { text: 'bijles wiskunde in Utrecht', to: '/bijles-wiskunde-utrecht' }, { text: '.' }],
+    ],
+    levels: {
+      title: 'Wiskunde B per leerjaar',
+      items: [
+        { label: 'Havo 4', body: 'Functies en grafieken, vergelijkingen oplossen, de eerste afgeleiden en meetkunde met lijnen en cirkels.' },
+        { label: 'Havo 5', body: 'Differentiëren met de kettingregel, goniometrische functies, exponenten en logaritmen, en examentraining met oude examens.' },
+        { label: 'Vwo 4', body: 'Algebraïsche vaardigheden, functies en hun grafieken, de afgeleide en de eerste goniometrie.' },
+        { label: 'Vwo 5', body: 'Product-, quotiënt- en kettingregel, exponentiële en logaritmische functies, integreren en meetkunde met vectoren.' },
+        { label: 'Vwo 6', body: 'Integralen toepassen, goniometrische formules, bewijzen en de voorbereiding op het centraal examen.' },
+      ],
+    },
+    faqs: utrechtFaqs('wiskunde B'),
+  },
+  {
+    slug: 'natuurkunde-utrecht',
+    title: 'Bijles Natuurkunde in Utrecht',
+    kicker: 'Natuurkunde bijles aan huis in Utrecht',
+    intro:
+      'Bijles natuurkunde bij jou thuis in Utrecht, voor klas 3 tot en met het eindexamen. Eerst begrijpen wat er gebeurt, dan pas de formule: zo leggen onze bèta-studenten het uit.',
+    seoTitle: 'Eerst het plaatje, dan de formule',
+    seoDescription:
+      'Bijles natuurkunde in Utrecht, bij jou thuis. Krachten, elektriciteit, golven en straling, uitgelegd door universitaire bèta-studenten. ✓ Gratis proefles',
+    image: '/img/natuurkunde.webp',
+    imageAlt: 'Bijles natuurkunde aan huis',
+    seoParagraphs: [
+      [{ text: 'Zoek je bijles natuurkunde in Utrecht? Bij natuurkunde gaat het zelden mis op het rekenen zelf. Het gaat mis in de stap ervoor: welke formule hoort bij deze situatie, en welke gegevens heb ik nodig? Leerlingen die dat niet zien, leren formules uit hun hoofd en raken de draad kwijt zodra een opgave anders is gesteld.' }],
+      [{ text: 'Onze docenten beginnen daarom met een schets van wat er gebeurt: welke krachten werken er, waar gaat de energie heen? Daarna komt de formule, en het werken met Binas en eenheden. Die aanpak oefenen ze net zo lang tot je kind hem zelf toepast, ook op een toets.' }],
+      [{ text: 'In onze kennisbank leggen onze docenten onderwerpen uit met een voorbeeldvraag, zoals ' }, { text: 'de drie wetten van Newton', to: '/kennisbank/wetten-van-newton' }, { text: ', ' }, { text: 'snelheid en versnelling', to: '/kennisbank/snelheid-en-versnelling' }, { text: ' en ' }, { text: 'radioactief verval', to: '/kennisbank/radioactief-verval' }, { text: '. Natuurkunde leunt zwaar op wiskunde; waar dat nodig is, neemt je docent ook ' }, { text: 'wiskunde B', to: '/bijles-wiskunde-b-utrecht' }, { text: ' mee.' }],
+      [{ text: 'De bijles is 1-op-1 en ' }, { text: 'bij jou thuis in Utrecht', to: '/bijles-aan-huis-utrecht' }, { text: '. Bekijk onze ' }, { text: 'tarieven', to: '/tarieven' }, { text: ' en start met een gratis proefles.' }],
+    ],
+    levels: {
+      title: 'Natuurkunde per leerjaar',
+      items: [
+        { label: 'Klas 3', body: 'Krachten en beweging, elektriciteit, energie en licht, en het werken met formules en eenheden.' },
+        { label: 'Havo 4 en 5', body: 'Beweging en krachten, energie en arbeid, elektrische schakelingen, trillingen en golven, straling en het examen.' },
+        { label: 'Vwo 4, 5 en 6', body: 'Mechanica, cirkelbewegingen en gravitatie, elektrische en magnetische velden, golven, straling en quantumverschijnselen.' },
+      ],
+    },
+    faqs: utrechtFaqs('natuurkunde'),
+  },
+  {
+    slug: 'scheikunde-utrecht',
+    title: 'Bijles Scheikunde in Utrecht',
+    kicker: 'Scheikunde bijles aan huis in Utrecht',
+    intro:
+      'Bijles scheikunde bij jou thuis in Utrecht, voor klas 3 tot en met het eindexamen. Molrekenen, reactievergelijkingen en zuren en basen, stap voor stap opgebouwd door een universitaire bèta-student.',
+    seoTitle: 'Scheikunde met een vaste aanpak',
+    seoDescription:
+      'Bijles scheikunde in Utrecht, bij jou thuis. Molrekenen, reactievergelijkingen, zuren en basen: universitaire bèta-studenten bouwen het stap voor stap op. ✓ Gratis proefles',
+    image: '/img/lab.webp',
+    imageAlt: 'Bijles scheikunde aan huis',
+    seoParagraphs: [
+      [{ text: 'Zoek je bijles scheikunde in Utrecht? Scheikunde begint in klas 3 als een nieuw vak en stapelt daarna snel: zonder reactievergelijkingen geen molrekenen, en zonder molrekenen geen zuren en basen of evenwichten. Wie vroeg een stap mist, merkt dat pas goed in de bovenbouw.' }],
+      [{ text: 'Onze docenten geven rekenopgaven een vaste volgorde: reactievergelijking, molverhouding, omrekenen. Wie die volgorde beheerst, kan een onbekende opgave zelf aanpakken. Daarnaast leren ze je kind snel de weg in Binas, zodat er op een toets geen tijd verloren gaat met zoeken.' }],
+      [{ text: 'In onze kennisbank staan uitgewerkte voorbeelden van ' }, { text: 'molberekeningen', to: '/kennisbank/molberekeningen' }, { text: ', ' }, { text: 'reactievergelijkingen', to: '/kennisbank/reactievergelijkingen' }, { text: ' en ' }, { text: 'pH-berekeningen', to: '/kennisbank/ph-berekeningen' }, { text: '. Heeft je kind ook moeite met ' }, { text: 'natuurkunde', to: '/bijles-natuurkunde-utrecht' }, { text: ' of ' }, { text: 'wiskunde', to: '/bijles-wiskunde-utrecht' }, { text: '? Dat kan vaak bij dezelfde docent.' }],
+      [{ text: 'De bijles is 1-op-1 en ' }, { text: 'bij jou thuis in Utrecht', to: '/bijles-aan-huis-utrecht' }, { text: '. Bekijk onze ' }, { text: 'tarieven', to: '/tarieven' }, { text: ' en start met een gratis proefles.' }],
+    ],
+    levels: {
+      title: 'Scheikunde per leerjaar',
+      items: [
+        { label: 'Klas 3', body: 'Stoffen en hun eigenschappen, atomen en moleculen, en de eerste reactievergelijkingen.' },
+        { label: 'Havo 4 en 5', body: 'Molrekenen, zouten, zuren en basen, redoxreacties, koolstofchemie en het examen.' },
+        { label: 'Vwo 4, 5 en 6', body: 'Molrekenen en evenwichten, zuren en basen met pH-berekeningen, redox en elektrochemie, reactiemechanismen en polymeren.' },
+      ],
+    },
+    faqs: utrechtFaqs('scheikunde'),
   },
 ]
 

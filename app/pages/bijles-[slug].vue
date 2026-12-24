@@ -150,6 +150,17 @@ useSeo({
             </template>
           </p>
 
+          <!-- Only the pages that carry a per-year list print one. -->
+          <div v-if="landing.levels" class="mt-6">
+            <h3 class="mb-3 text-[19px] leading-[26px] tracking-[-0.02em]">{{ landing.levels.title }}</h3>
+            <dl class="text-[15px] leading-[1.85]">
+              <div v-for="item in landing.levels.items" :key="item.label" class="mb-2.5">
+                <dt class="font-semibold text-ink-800">{{ item.label }}</dt>
+                <dd>{{ item.body }}</dd>
+              </div>
+            </dl>
+          </div>
+
           <div class="mt-[26px] flex flex-wrap gap-x-[26px] gap-y-3.5 text-[15px] font-semibold">
             <NuxtLink to="/tarieven" class="border-b-[1.5px] border-ink-900 pb-[3px]">
               Bekijk onze tarieven&nbsp;&nbsp;→
@@ -238,6 +249,6 @@ useSeo({
       </div>
     </section>
 
-    <FaqSection />
+    <FaqSection :items="landing.faqs" />
   </div>
 </template>
