@@ -128,7 +128,8 @@ useSeo({
       class="bg-white px-[clamp(16px,4vw,24px)] pt-[clamp(32px,4vw,56px)] pb-[clamp(48px,6vw,80px)]"
     >
       <div
-        class="mx-auto grid max-w-[1100px] items-center gap-[clamp(28px,4vw,56px)] [grid-template-columns:repeat(auto-fit,minmax(320px,1fr))]"
+        class="mx-auto grid max-w-[1100px] gap-[clamp(28px,4vw,56px)] [grid-template-columns:repeat(auto-fit,minmax(320px,1fr))]"
+        :class="landing.levels ? 'items-start' : 'items-center'"
       >
         <div class="min-w-0">
           <p class="kicker mb-2">{{ landing.kicker }}</p>
